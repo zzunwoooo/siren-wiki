@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>SIREN : 사이렌 | 생존자 위키</title>
+<meta name="claude:search" content="좀비 생존 서버 사이렌의 유저용 위키입니다. 외출과 탈출 방법, 전투와 장비, 좀비와 보스, 요리와 제작, 아파트와 가구, 특성과 퀘스트, 거래소와 상점, 조작키, 후원 보상을 설명합니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17131d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#111018;--panel:#1b1924;--panel2:#23202d;--line:#393342;--text:#f3eff7;--soft:#d9d3e0;--muted:#b0a8bb;--purple:#a884e0;--red:#e04b55;--yellow:#e6b94f;--green:#78b58c;--shadow:0 16px 40px #0006;--side:270px;--g0:#b9b4c0;--g1:#7fd39a;--g2:#7db4ff;--g3:#f0c556;--g4:#ff7d84}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(ellipse at 75% -10%,#392344 0,transparent 38%) no-repeat,#13111a;color:var(--text);font:400 16px/1.8 'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;min-height:100vh;word-break:keep-all;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;background:#15121c;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;z-index:30}
+.brand{padding:0 12px 16px;border-bottom:1px solid var(--line);display:block}
+.brand-mark{font:38px/1.1 'Black Han Sans',sans-serif;letter-spacing:1px}.brand-mark span{color:var(--red)}
+.brand-sub{font-size:13px;color:var(--muted);margin-top:4px}
+.nav{display:flex;flex-direction:column;gap:3px;overflow:auto;padding:14px 3px 10px 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.nav-label{font-size:13px;color:#8f879b;padding:12px 12px 6px;font-weight:700}
+.nav a{border:1px solid transparent;color:#cbc4d4;padding:9px 11px;border-radius:9px;display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.4}
+.nav a:hover{background:#292432;color:#fff}
+.nav a.active{background:#3d2c55;border-color:#76559c;color:#fff;font-weight:700}
+.nav .num{font-size:13px;color:#8f879b;font-weight:700;min-width:19px;font-variant-numeric:tabular-nums}.nav .ico{font-size:17px;width:22px;text-align:center}
+main{min-width:0;padding:22px clamp(18px,3.4vw,52px) 70px;max-width:1360px;width:100%;margin:0 auto}
+.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-22px calc(clamp(18px,3.4vw,52px)*-1) 22px;padding:12px clamp(18px,3.4vw,52px);background:#13111a;border-bottom:1px solid #ffffff12}
+.tl{display:flex;align-items:center;gap:12px;min-width:0}
+.breadcrumb{font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.breadcrumb b{color:#e3d4f7}
+.mobile-menu{display:none;border:1px solid var(--line);background:var(--panel);border-radius:9px;width:44px;height:44px;font-size:19px;flex:none;cursor:pointer}
+.search{position:relative;width:min(340px,58vw);flex:none}
+.search input{width:100%;height:44px;background:#211e29;border:1px solid var(--line);border-radius:9px;padding:0 14px;font-size:15px}
+.search input::placeholder,.filter input::placeholder{color:#8f879b}
+.results{position:absolute;right:0;top:50px;width:min(480px,calc(100vw - 28px));max-height:min(70vh,560px);overflow:auto;background:#1d1a26;border:1px solid #5a4a6e;border-radius:12px;box-shadow:var(--shadow);padding:6px}
+.results a{display:block;padding:10px 12px;border-radius:8px;line-height:1.5}.results a:hover,.results a.on{background:#33284a}
+.results small{display:block;color:var(--muted);font-size:13px}.results b{font-size:15px}.results p{margin:0;padding:14px;color:var(--muted);font-size:15px}.results mark{background:#e6b94f40;color:#ffe2a0;border-radius:3px}
+.page{display:none}.page.active{display:block}
+h1,h2,h3,h4,p{margin-top:0}
+.hero{position:relative;overflow:hidden;border:1px solid #64436d;border-radius:18px;padding:clamp(28px,5vw,56px);background:linear-gradient(90deg,#17111f 0%,#17111ffa 24%,#1c1424cc 48%,#1c142422 80%),url(img/hero.jpg) 60% 40%/cover;box-shadow:var(--shadow);min-height:380px;display:flex;align-items:center}
+.hero-content{max-width:560px}
+.kicker{font-size:13px;letter-spacing:2px;color:#f0bd67;font-weight:800;margin-bottom:12px}
+.hero h1{font:clamp(42px,6vw,72px)/1.1 'Black Han Sans',sans-serif;margin:0 0 8px}.hero h1 span{color:#f06b70}
+.hero .tagline{font-size:18px;color:#f0dcf2;margin-bottom:16px}.hero p{color:#ece4f0;margin-bottom:24px;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:10px}.stat{background:#120f19c9;border:1px solid #ffffff25;border-radius:10px;padding:9px 16px;min-width:104px;line-height:1.4}.stat small{display:block;font-size:13px;color:#c5b8cf}.stat strong{font-size:19px}
+.section-head{margin:38px 0 14px}.section-head h2{font:400 25px/1.3 'Black Han Sans',sans-serif;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start}
+.card:hover,.quick:hover{border-color:var(--purple);background:#292136}
+.card .card-ico{font-size:25px;display:block;line-height:1.3;margin-bottom:8px}.card b{font-size:18px;display:block;margin-bottom:4px}.card span:last-child{color:var(--soft);font-size:15px;line-height:1.75;display:block}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.quick{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:16px;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}.quick b{display:block;font-size:15.5px;line-height:1.5;margin-top:4px}.quick span{font-size:15px;font-weight:800;color:var(--purple)}
+.notice{border:1px solid #6b5427;background:#2e2719;padding:15px 18px;border-radius:10px;color:#f1e3c4;margin:20px 0}
+.page-title{display:flex;align-items:center;gap:16px;padding:20px 24px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(100deg,#2c2439,#1c1924);margin-bottom:22px}
+.bigico{width:76px;height:76px;flex:none;object-fit:contain}.ci{width:64px;height:64px;object-fit:contain;object-position:0 50%;display:block;margin-bottom:10px}.mobile-menu i{display:block;width:18px;height:2px;background:currentColor;margin:4px auto}.quick-grid.text .quick b{margin:0}.zoms.three{grid-template-columns:repeat(3,minmax(0,1fr))}.zoms.three .zom{grid-template-columns:1fr;align-content:start}.zoms.three .zom img{max-width:190px}.eyebrow{font-size:13px;color:var(--purple);font-weight:800;letter-spacing:.5px}.page-title h1{font:400 31px/1.25 'Black Han Sans',sans-serif;margin:2px 0 0}
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:26px;align-items:start}
+.article{min-width:0;grid-column:1;grid-row:1}
+.toc{grid-column:2;grid-row:1;position:sticky;top:88px;border:1px solid var(--line);background:#1a1721;border-radius:12px;padding:16px;max-height:calc(100vh - 110px);overflow:auto}
+.toc h3{font-size:14px;margin:0 0 6px;color:var(--muted)}.toc a{display:block;color:#c6bed0;font-size:14.5px;line-height:1.5;padding:7px 0 7px 11px;border-left:2px solid #ffffff14}.toc a:hover{color:#fff}.toc a.on{color:#fff;border-left-color:var(--purple);font-weight:700}
+.block{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:18px;scroll-margin-top:84px}
+.block>h2{font-size:23px;line-height:1.4;font-weight:800;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.block h3{font-size:18px;line-height:1.45;font-weight:800;margin:30px 0 10px;color:#e3d0ff}
+.block h4{font-size:16.5px;margin:0 0 8px}.block h4.sub{margin:22px 0 6px;color:var(--soft)}
+.block p,.block li{color:var(--soft)}.block p{margin-bottom:14px}.block>p,.block>ul{max-width:46em}.block>:last-child{margin-bottom:0}
+.block b{color:var(--text)}.block ul,.block ol{padding-left:22px;margin:8px 0 16px}.block li{margin:5px 0}.block li::marker{color:var(--purple)}
+.block p a,.block li a,.ew a{color:#c9a9ff;text-decoration:underline;text-underline-offset:3px}
+.block ul.plain{list-style:none;padding:0}.block ul.plain li{padding:12px 0;border-bottom:1px solid #ffffff10;margin:0}
+.block ol.steps{list-style:none;padding:0;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:4px 0 14px 50px;margin:0}.steps li:before{content:counter(s);position:absolute;left:0;top:5px;width:34px;height:34px;border-radius:50%;background:#46335f;color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}.steps li:not(:last-child):after{content:"";position:absolute;left:16px;top:43px;bottom:0;width:2px;background:#46335f}
+.steps>li>b,.rules b{display:block;font-size:17px}.steps>li>span,.rules span{display:block}
+.block ul.check{list-style:none;padding:0}.check li{padding-left:30px;position:relative}.check li:before{content:"";position:absolute;left:4px;top:12px;width:8px;height:8px;border-radius:2px;background:var(--green)}
+.flow{display:flex;flex-wrap:wrap;gap:8px 30px;margin:16px 0}.flow span{background:#33274a;border:1px solid #5d4780;border-radius:9px;padding:7px 16px;font-weight:700;position:relative}.flow span:not(:last-child):after{content:"→";position:absolute;right:-23px;color:var(--purple)}
+.br{display:block;height:5px}.nl{display:block;margin-top:6px}
+.callout{background:#272034;border:1px solid #554267;border-radius:10px;padding:14px 18px;color:#e6dbf0;margin:16px 0}
+figure{margin:18px 0}figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#121019;cursor:zoom-in}figure.half{max-width:440px}figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.6}
+.tb{border-collapse:collapse;width:100%;margin:14px 0 18px;font-size:15.5px;line-height:1.65}
+.tb th,.tb td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tb th{background:#2d2638;color:#eadcf8;font-weight:700;font-size:14.5px;white-space:nowrap}.tb th:first-child{border-radius:8px 0 0 0}.tb th:last-child{border-radius:0 8px 0 0}
+.tb td{color:var(--soft)}.tb tbody tr:hover td{background:#ffffff06}.tb td:first-child{color:var(--text);font-weight:500;min-width:112px}.tb tr.sub td{background:#221d2d;color:#cbb2ee;font-weight:700;font-size:14.5px;padding:7px 14px}
+.scroll{overflow-x:auto}
+kbd{display:inline-block;background:#332d3b;border:1px solid #5f526f;border-bottom-width:3px;border-radius:6px;padding:0 8px;color:#f5e9ff;font:700 14px/1.7 'Noto Sans KR',sans-serif;min-width:28px;text-align:center;white-space:nowrap}
+code{background:#2b2534;border-radius:5px;padding:2px 7px;font-size:15px;color:#f0dfff}
+.keygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px;margin:12px 0 18px}.keygrid div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 13px;display:flex;align-items:center;gap:12px;line-height:1.4}
+.pill{display:inline-block;border-radius:20px;padding:1px 9px;font-size:13px;font-weight:700;background:#392c4b;color:#d8b8f5}.pill.gold{background:#493b21;color:#f1d080}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.tags span{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:3px 13px;font-size:14.5px;color:var(--soft)}
+.g{display:inline-block;border-radius:6px;padding:0 9px;font-size:13.5px;font-weight:700;line-height:1.8;border:1px solid currentColor;white-space:nowrap}.g0{color:var(--g0)}.g1{color:var(--g1)}.g2{color:var(--g2)}.g3{color:var(--g3)}.g4{color:var(--g4)}.grades{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 18px}.grades .g{font-size:16px;padding:3px 16px}
+.ic{--s:52px;display:block;flex:none;width:var(--s);height:var(--s);border-radius:9px;background:#16141d url(img/icons.jpg) calc(var(--x)*var(--s)*-1) calc(var(--y)*var(--s)*-1)/calc(var(--s)*20) auto}.ic.s{--s:28px;border-radius:6px}
+.it{display:inline-flex;align-items:center;gap:7px;background:#211d2a;border:1px solid var(--line);border-radius:8px;padding:2px 10px 2px 3px;font-size:14.5px;line-height:1.45;color:var(--text);vertical-align:middle;margin:2px 1px;font-weight:500}.it b{font-weight:800}.it.txt{padding:5px 11px;min-height:34px}
+.g1b{border-color:#7fd39a55}.g2b{border-color:#7db4ff66}.g3b{border-color:#f0c55680}.g4b{border-color:#ff7d8480}.g1b,.g1b b{color:#b5ecc6}.g2b,.g2b b{color:#b9d6ff}.g3b,.g3b b{color:#ffe09a}.g4b,.g4b b{color:#ffb4b8}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips .it{margin:0}
+.won{white-space:nowrap;font-weight:700;color:#ffe2a0;font-variant-numeric:tabular-nums}.won i{display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e0a52f 60%,#a86f12);margin-right:5px;vertical-align:-1.5px}
+.fd{border:1px solid var(--line);border-radius:11px;margin:9px 0;background:#1f1c28}.fd>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:52px;font-weight:700;font-size:17px;line-height:1.4}.fd>summary::-webkit-details-marker{display:none}.fd>summary:after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border:solid var(--purple);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-5px}.fd[open]>summary:after{transform:rotate(225deg);margin-top:5px}.fd>summary:hover{background:#292136;border-radius:11px}.fd>summary>span:first-child{flex:none}.fd>summary em{font-style:normal;font-weight:400;font-size:14.5px;color:var(--muted)}.fb{padding:6px 16px 16px;border-top:1px solid var(--line)}
+.box{padding:16px 0;border-bottom:1px solid #ffffff12}.box:last-child{border:0;padding-bottom:0}.row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;margin:8px 0;align-items:start}.row>.g{text-align:center;margin-top:4px;padding:0}
+.ens{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:12px;margin:12px 0}
+.en{background:#1a1722;border:1px solid var(--line);border-radius:11px;padding:15px 16px}.fd .en{background:#17141e}.eh{display:flex;gap:12px;align-items:center;margin-bottom:9px}.eh b{display:block;font-size:17px;line-height:1.4}.eh .g{font-size:13px}
+.g1l{border-color:#7fd39a40}.g2l{border-color:#7db4ff4d}.g3l{border-color:#f0c55659}.g4l{border-color:#ff7d8459}
+.block .ed,.block .em{font-size:15px;line-height:1.6;margin:0 0 9px;color:var(--muted)}.es{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}.es>span{background:#2a2534;border-radius:6px;padding:2px 9px;font-size:14px;line-height:1.7;color:var(--muted)}.es b{color:var(--text)}.es .won{padding:0;font-size:14px}
+.block .em{color:#cbb9e6}.block .nt{font-size:14.5px;line-height:1.7;margin:0 0 9px;color:#b9b2c6}.block .ex{font-size:15px;line-height:1.7;margin:0 0 9px;color:#f0dfc0}.block .ew{list-style:none;padding:9px 0 0;margin:0;border-top:1px dashed var(--line)}.block .ew li{font-size:14.5px;line-height:1.65;margin:2px 0}.ew li>b:first-child{color:#c9a9ff;margin-right:3px}.ew small{font-size:13.5px;color:var(--muted)}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.people>div{background:var(--panel2);border:1px solid var(--line);border-radius:11px;overflow:hidden;padding-bottom:12px;line-height:1.5}.people img{display:block;width:100%;aspect-ratio:6/5;object-fit:cover;object-position:50% 8%;margin-bottom:10px}.people b,.people small,.people p{display:block;padding:0 14px}.people b{font-size:17px}.people small{color:var(--purple);font-size:14px}.people p{font-size:14.5px;line-height:1.65;margin:5px 0 0!important}
+.zoms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px}.zom,.bos{display:grid;grid-template-columns:112px minmax(0,1fr);gap:15px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px;align-items:start}.zom img,.bos img{width:100%;height:auto;border-radius:8px;display:block}.zom>div>b{font-size:17px;display:block;margin-bottom:5px}.zom p{font-size:15px;line-height:1.65;margin:0}
+.bosses{display:grid;gap:13px}.bos{grid-template-columns:190px minmax(0,1fr);gap:20px;padding:16px}.bos h3{margin:0 0 8px;font-size:20px;color:#ffb4b8}.bos p{margin-bottom:9px}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:11px;padding-top:8px}.q{background:#17141e;border:1px solid var(--line);border-radius:10px;padding:14px 16px}.qh{display:flex;gap:10px;align-items:baseline}.qh em{font-style:normal;color:var(--purple);font-weight:800;font-size:15px}.qh b{font-size:17px}.q p{margin:3px 0 6px;font-size:14.5px;line-height:1.6;color:var(--muted)}.q p span{display:block}.q ul{margin:0}.q li{font-size:15px;margin:2px 0;line-height:1.6}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:7px;padding-top:8px}.ach>span{background:#17141e;border-radius:8px;padding:8px 13px;font-size:15px;line-height:1.5}
+.filter{background:#241f2f;border:1px solid #554267;border-radius:11px;padding:16px;margin:14px 0}.filter label{font-weight:700;display:block;margin-bottom:7px}.filter input{width:100%;height:46px;background:#15121c;border:1px solid #5f526f;border-radius:9px;padding:0 14px;font-size:16px}.filter p{margin:8px 0 0!important;font-size:14.5px;color:var(--muted)}.filter p:empty{display:none}
+[hidden]{display:none!important}
+.hit{animation:hit 2.2s ease-out}@keyframes hit{0%,40%{box-shadow:0 0 0 3px var(--yellow)}100%{box-shadow:0 0 0 3px transparent}}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.pn a{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:14px 18px;line-height:1.5}.pn a:hover{border-color:var(--purple)}.pn small{display:block;color:var(--muted);font-size:14px}.pn .nx{text-align:right;grid-column:2}
+.footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:#8f879b;font-size:14px}
+.shade{display:none}
+dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}dialog::backdrop{background:#0009}dialog img{display:block;max-width:96vw;max-height:88vh;border-radius:10px;cursor:zoom-out}
+@media(max-width:1180px){.hero{padding:36px;background:linear-gradient(90deg,#17111f 0%,#17111ffa 40%,#1c1424d0 58%,#1c142430 85%),url(img/hero.jpg) 12% 40%/cover}.hero-content{max-width:min(560px,66%)}.hero h1{font-size:clamp(38px,5.4vw,60px)}.content-grid{grid-template-columns:minmax(0,1fr)}.toc{grid-column:1;grid-row:1;position:static;max-height:none;display:flex;flex-wrap:wrap;gap:7px;padding:14px}.toc h3{width:100%;margin:0}.toc a{border:1px solid var(--line);border-radius:20px;padding:5px 14px}.toc a.on{border-color:var(--purple)}.article{grid-row:2}}
+@media(max-width:900px){.layout{display:block}.sidebar{position:fixed;left:0;top:0;bottom:0;height:auto;width:276px;transform:translateX(-100%);visibility:hidden;transition:transform .22s,visibility .22s}.sidebar.open{transform:none;visibility:visible}.shade.on{display:block;position:fixed;inset:0;background:#0009;z-index:25}.mobile-menu{display:block}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-grid,.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.zoms.three{grid-template-columns:1fr}.zoms.three .zom{grid-template-columns:92px minmax(0,1fr)}.hero-content{max-width:none}main{padding:16px 14px 50px}.topbar{margin:-16px -14px 16px;padding:9px 14px}.search{flex:1;width:auto;max-width:210px}.breadcrumb span{display:none}.hero{padding:200px 22px 26px;min-height:420px;align-items:flex-end;background:linear-gradient(0deg,#17111f 48%,#17111fd0 64%,#17111f10 88%),url(img/hero.jpg) 88% 0/auto 62% no-repeat #17111f}.cards{grid-template-columns:1fr}.page-title{padding:16px 18px}.page-title h1{font-size:26px}.block{padding:20px 16px}.block>h2{font-size:21px}
+.tb:not(.keep){display:block}.tb thead{display:none}.tb tbody,.tb tr{display:block}.tb tr{background:#211d2a;border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-bottom:9px}.tb td{display:block;position:relative;border:0;padding:5px 0 5px 104px;min-height:36px}.tb td:before{content:attr(data-l);position:absolute;left:0;top:6px;width:94px;line-height:1.7;color:var(--muted);font-size:14px;font-weight:500}.tb td:first-child{display:block;font-size:16.5px;font-weight:700;padding:5px 0 4px;min-height:0}.tb td:first-child:before{content:none}.tb td:empty{display:none}.tb tr.sub{padding:4px 14px;background:#2d2638}.tb tr.sub td{display:block;background:none;padding:2px 0;min-height:0}.scroll .tb tr{display:flex;flex-wrap:wrap;gap:0 16px}.scroll .tb td{padding:2px 0;min-height:0;display:flex;gap:6px;align-items:baseline}.scroll .tb td:first-child{flex:1 1 100%}.scroll .tb td:before{position:static;width:auto}.tb tbody tr:hover td{background:none}
+.bos{grid-template-columns:1fr}.bos img{max-width:210px}.zom{grid-template-columns:92px minmax(0,1fr)}.row{grid-template-columns:1fr;gap:5px}.row>.g{justify-self:start;padding:0 9px}.fd>summary{flex-wrap:wrap;gap:0 12px;padding-right:34px;position:relative}.fd>summary:after{position:absolute;right:16px;top:24px}.fd>summary em{flex:1 1 100%}.fb{padding:6px 12px 14px}}
+@media(max-width:380px){.people{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#home"><div class="brand-mark">SI<span>REN</span></div><div class="brand-sub">사이렌 생존자 위키</div></a>
+<nav class="nav" id="nav" aria-label="위키 분류"><a class="active" href="#home" data-page="home"><span>메인 페이지</span></a><div class="nav-label">위키 분류</div><a href="#p01" data-page="p01"><span class="num">01</span><span>서버 안내</span></a><a href="#p02" data-page="p02"><span class="num">02</span><span>생존 가이드</span></a><a href="#p03" data-page="p03"><span class="num">03</span><span>생존 시스템</span></a><a href="#p04" data-page="p04"><span class="num">04</span><span>전투 및 장비</span></a><a href="#p05" data-page="p05"><span class="num">05</span><span>좀비 및 몬스터</span></a><a href="#p06" data-page="p06"><span class="num">06</span><span>아이템 및 인벤토리</span></a><a href="#p07" data-page="p07"><span class="num">07</span><span>요리 및 제작</span></a><a href="#p08" data-page="p08"><span class="num">08</span><span>집 및 생활</span></a><a href="#p09" data-page="p09"><span class="num">09</span><span>성장 시스템</span></a><a href="#p10" data-page="p10"><span class="num">10</span><span>커뮤니티 및 경제</span></a><a href="#p11" data-page="p11"><span class="num">11</span><span>UI 및 조작법</span></a><a href="#p12" data-page="p12"><span class="num">12</span><span>후원 보상</span></a></nav>
+</aside>
+<div class="shade" id="shade"></div>
+<main>
+<div class="topbar"><div class="tl"><button class="mobile-menu" id="menuBtn" aria-label="분류 메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button><div class="breadcrumb"><span>SIREN / </span><b id="crumb">메인 페이지</b></div></div>
+<div class="search"><input id="q" type="search" placeholder="위키에서 찾기" aria-label="위키에서 찾기" autocomplete="off"><div class="results" id="res" hidden></div></div></div>
+<section class="page active" id="home" data-title="메인 페이지"><div class="hero"><div class="hero-content">
+<div class="kicker">EMERGENCY BROADCAST · SEOUL</div>
+<h1>SIREN <span>:</span> 사이렌</h1><div class="tagline">세상의 마지막 경고</div>
+<p>좀비가 점령한 서울에서 파밍하고 탈출하는 익스트랙션 생존 서버입니다.</p>
+<div class="stats"><div class="stat"><small>파티</small><strong>1~3인</strong></div><div class="stat"><small>외출 시간</small><strong>25분</strong></div><div class="stat"><small>최고 레벨</small><strong>50</strong></div><div class="stat"><small>탈출구</small><strong>2곳</strong></div></div>
+</div></div>
+<div class="section-head"><h2>생존의 핵심</h2></div>
+<div class="cards">
+<button class="card" data-go="p02-c"><img class="ci" src="img/c_farm.png" alt=""><b>파밍</b><span>이태원, 무법지대에서 물자 확보</span></button>
+<button class="card" data-go="p05"><img class="ci" src="img/c_p05.png" alt=""><b>좀비</b><span>소리와 시야로 생존자를 추격</span></button>
+<button class="card" data-go="p02-e"><img class="ci" src="img/c_exit.png" alt=""><b>탈출</b><span>탈출해야 내 아이템</span></button>
+<button class="card" data-go="p09"><img class="ci" src="img/c_p09.png" alt=""><b>성장</b><span>레벨을 올려 특성 해금</span></button>
+<button class="card" data-go="p08"><img class="ci" src="img/c_p08.png" alt=""><b>내 집</b><span>아파트를 분양받아 꾸미기</span></button>
+<button class="card" data-go="p10"><img class="ci" src="img/c_p10.png" alt=""><b>파티와 거래</b><span>최대 3인 파티, 유저 간 거래소</span></button>
+</div>
+<div class="section-head"><h2>처음 시작한다면</h2></div>
+<div class="quick-grid">
+<button class="quick" data-go="p02-b"><span>1</span><b>생존지에서 준비</b></button>
+<button class="quick" data-go="p02-c"><span>2</span><b>외출 지역 선택</b></button>
+<button class="quick" data-go="p06-e"><span>3</span><b>아이템 파밍</b></button>
+<button class="quick" data-go="p02-e"><span>4</span><b>탈출</b></button>
+</div>
+<div class="notice">외출 중 사망하거나 제한 시간이 끝나면 소지품을 모두 잃습니다.<i class="br"></i><b>주머니에 넣은 아이템만 보존됩니다.</b></div>
+<div class="section-head"><h2>자주 찾는 내용</h2></div>
+<div class="quick-grid text">
+<button class="quick" data-go="p11-b"><b>전체 조작키</b></button>
+<button class="quick" data-go="p02-d"><b>외출 규칙</b></button>
+<button class="quick" data-go="p03-d"><b>쓰러짐과 소생</b></button>
+<button class="quick" data-go="p04-d"><b>장비 수리</b></button>
+<button class="quick" data-go="p07-b"><b>제작</b></button>
+<button class="quick" data-go="p08-a"><b>아파트 분양</b></button>
+<button class="quick" data-go="p10-c"><b>거래소</b></button>
+<button class="quick" data-go="p12-a"><b>후원 보상</b></button>
+</div></section>
+<section class="page" id="p01" data-title="서버 안내"><div class="page-title"><img class="bigico" src="img/c_p01.png" alt=""><div><div class="eyebrow">01 / SERVER INFORMATION</div><h1>서버 안내</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p01-a">서버 소개</a><a href="#p01-b">서버 기본 정보</a><a href="#p01-c">서버 이용 규칙</a></aside><article class="article"><section class="block" id="p01-a"><h2>서버 소개</h2>
+<p>사이렌은 좀비에 점령된 서울을 배경으로 한 생존 서버입니다.<i class="br"></i>파밍 지역은 이태원과 무법지대입니다.<i class="br"></i>획득한 아이템은 탈출해야 내 것이 됩니다.</p></section>
+<section class="block" id="p01-b"><h2>서버 기본 정보</h2>
+<p>좀비와 보스를 잡는 PVE가 중심입니다.<i class="br"></i>PVP는 무법지대에서만 가능합니다.</p>
+<div class="flow"><span>준비</span><span>외출</span><span>파밍</span><span>탈출</span><span>정비</span></div>
+<p>모은 골드와 아이템은 장비 제작·수리, 아파트 분양, 가구 구매, 거래소에 사용합니다.</p>
+<h3>서버 구역</h3>
+<table class="tb"><thead><tr><th>구역</th><th>설명</th></tr></thead><tbody>
+<tr><td data-l="구역">생존지</td><td data-l="설명">좀비가 없는 안전구역<i class="br"></i>상점, 퀘스트, 외출 준비</td></tr>
+<tr><td data-l="구역">거주 구역</td><td data-l="설명">아파트 10개 동 (101동~110동)<i class="br"></i>집 분양</td></tr>
+<tr><td data-l="구역">이태원</td><td data-l="설명">일반 파밍 지역 (PVE)<i class="br"></i>1~5채널, 채널당 최대 25명</td></tr>
+<tr><td data-l="구역">무법지대</td><td data-l="설명">PVP 지역<i class="br"></i>2시간마다 열리고 한 판 18명 매칭</td></tr>
+</tbody></table></section>
+<section class="block" id="p01-c"><h2>서버 이용 규칙</h2>
+<ol class="rules">
+<li><b>비방 금지</b></li>
+<li><b>찐텐 금지</b><span>화날 수는 있지만 상대에게 욕이나 심한 비난의 말은 금지합니다.</span></li>
+<li><b>도방, 뻐꾸기 금지</b><span>위치를 보기 위한 도방이나 “누구 어디에 있다”는 식의 위치 전달은 금지합니다.<i class="br"></i>단, 티키타카용 도방은 허용합니다.</span></li>
+<li><b>버그 악용 금지</b><span>버그 발견 시 제보해 주시면 보상드립니다.</span></li>
+</ol></section></article></div></section>
+<section class="page" id="p02" data-title="생존 가이드"><div class="page-title"><img class="bigico" src="img/c_p02.png" alt=""><div><div class="eyebrow">02 / SURVIVAL GUIDE</div><h1>생존 가이드</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p02-a">기본 플레이 방법</a><a href="#p02-b">생존지</a><a href="#p02-c">외출 지역</a><a href="#p02-d">외출 규칙</a><a href="#p02-e">탈출 방법</a><a href="#p02-f">무법지대</a></aside><article class="article"><section class="block" id="p02-a"><h2>기본 플레이 방법</h2>
+<ol class="steps">
+<li><b>준비</b><span>생존지에서 장비를 챙기고 파티를 구성합니다.<i class="br"></i>잃으면 안 되는 아이템은 보관함에 넣습니다.</span></li>
+<li><b>외출</b><span>외출 화면에서 지역을 선택합니다.<i class="br"></i>파티원이 모두 준비하면 파티장이 출발합니다.</span></li>
+<li><b>파밍</b><span>상자, 가구, 좀비 시체를 수색해 아이템을 획득합니다.</span></li>
+<li><b>탈출</b><span>탈출구에서 버튼을 누르고 60초를 버티면 셔터가 열립니다.</span></li>
+<li><b>정비</b><span>아이템을 판매하거나 제작에 사용합니다.<i class="br"></i>레벨이 오르면 특성을 찍습니다.</span></li>
+</ol></section>
+<section class="block" id="p02-b"><h2>생존지</h2>
+<p>좀비가 없는 안전구역입니다.<i class="br"></i>체력이 자동으로 회복되고, 보관함을 사용할 수 있습니다.</p>
+<h3>NPC</h3>
+<div class="people">
+<div><img src="img/n_cvs.jpg" alt="편의점 알바생" loading="lazy"><b>알바생</b><small>편의점</small><p>음식·음료 판매, 거래소</p></div>
+<div><img src="img/n_med.jpg" alt="약국 약사" loading="lazy"><b>약사</b><small>약국</small><p>치료 재료 판매, 의약품 제작</p></div>
+<div><img src="img/n_iron.jpg" alt="철물점 사장" loading="lazy"><b>철물점 사장</b><small>철물점</small><p>재료 판매, 장비 매입, 제작·수리</p></div>
+<div><img src="img/n_furn.jpg" alt="가구점 사장" loading="lazy"><b>가구점 사장</b><small>가구점</small><p>가구, 기계 판매</p></div>
+<div><img src="img/n_boss.jpg" alt="반장" loading="lazy"><b>반장</b><small>공사장</small><p>메인 퀘스트 시작</p></div>
+<div><img src="img/n_mgr.jpg" alt="관리인" loading="lazy"><b>관리인</b><small>관리실</small><p>아파트 분양, 거주 구역 이동</p></div>
+<div><img src="img/n_gran.jpg" alt="할머니" loading="lazy"><b>할머니</b><small>생존지</small><p>서브 퀘스트</p></div>
+</div></section>
+<section class="block" id="p02-c"><h2>외출 지역</h2>
+<figure><img src="img/ready.jpg" alt="외출 준비 화면" loading="lazy"><figcaption>외출 준비 화면</figcaption></figure>
+<h3>이태원 (일반 파밍)</h3>
+<p>좀비를 상대하며 파밍하는 지역입니다.<i class="br"></i>PVP는 불가능합니다.</p>
+<figure><img src="img/map_farm.jpg" alt="이태원 지도" loading="lazy"><figcaption>이태원 지도<i class="br"></i>초록색 점 = 탈출구</figcaption></figure>
+<h3>무법지대 (PVP)</h3>
+<p>다른 생존자와 싸우며 파밍하는 고위험 지역입니다.<i class="br"></i>이태원보다 좋은 물자가 많고, 좀비도 더 강합니다.<i class="br"></i>정해진 시간에만 열리고, 매칭으로 입장합니다.</p>
+<figure><img src="img/map_pvp.jpg" alt="무법지대 지도" loading="lazy"><figcaption>무법지대 지도</figcaption></figure></section>
+<section class="block" id="p02-d"><h2>외출 규칙</h2>
+<table class="tb"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
+<tr><td data-l="항목">인원</td><td data-l="내용">1~3명</td></tr>
+<tr><td data-l="항목">외출 시간</td><td data-l="내용">25분 (후원으로 연장 가능)</td></tr>
+<tr><td data-l="항목">탈출구</td><td data-l="내용">이태원 기준 서쪽게이트, 동쪽게이트</td></tr>
+<tr><td data-l="항목">탈출 성공</td><td data-l="내용">아이템 전부 보존</td></tr>
+<tr><td data-l="항목">사망·시간 초과</td><td data-l="내용">주머니를 제외한 아이템 전부 손실<i class="br"></i>경험치 감소</td></tr>
+<tr><td data-l="항목">접속 종료</td><td data-l="내용">시간은 계속 흐름<i class="br"></i>재접속하면 이어서 진행<i class="br"></i>쓰러진 상태로 종료하면 사망</td></tr>
+<tr><td data-l="항목">빈손 지급품</td><td data-l="내용">아무것도 없이 출발하면 과도 1개, 낡은 붕대 2개 지급</td></tr>
+</tbody></table>
+<p>사망한 자리에는 시체가 남습니다.<i class="br"></i>다른 유저가 시체를 수색할 수 있습니다.</p></section>
+<section class="block" id="p02-e"><h2>탈출 방법</h2>
+<figure><img src="img/gate.jpg" alt="탈출구 셔터" loading="lazy"><figcaption>탈출구 셔터<i class="br"></i>경광등이 돌면 탈출 진행 중</figcaption></figure>
+<ol class="steps">
+<li><b>버튼 누르기</b><span>셔터 옆 기둥의 빨간 버튼을 누릅니다.</span></li>
+<li><b>60초 버티기</b><span>사이렌이 울리고 주변 좀비가 몰려옵니다.</span></li>
+<li><b>셔터 통과</b><span>셔터가 20초 동안 열립니다.<i class="br"></i>셔터로 들어가면 탈출 성공입니다.</span></li>
+</ol>
+<div class="callout">다른 사람이 연 셔터로도 탈출할 수 있습니다.<i class="br"></i>버튼은 셔터가 닫히고 1분 뒤 다시 누를 수 있습니다.</div></section>
+<section class="block" id="p02-f"><h2>무법지대</h2>
+<table class="tb"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
+<tr><td data-l="항목">여는 시간</td><td data-l="내용">2시간마다 (0시, 2시, 4시 …)<i class="br"></i>열리면 화면 중앙에 알림</td></tr>
+<tr><td data-l="항목">입장 가능 시간</td><td data-l="내용">열린 뒤 10분</td></tr>
+<tr><td data-l="항목">인원</td><td data-l="내용">한 판 18명 (3명씩 6팀)</td></tr>
+<tr><td data-l="항목">혼자·2인 파티</td><td data-l="내용">다른 생존자와 자동으로 한 팀<i class="br"></i>같이 온 파티는 갈라지지 않음</td></tr>
+<tr><td data-l="항목">팀원 피해</td><td data-l="내용">없음</td></tr>
+<tr><td data-l="항목">제한 시간</td><td data-l="내용">25분<i class="br"></i>매칭 대기 시간은 제외</td></tr>
+<tr><td data-l="항목">상자 리필</td><td data-l="내용">없음<i class="br"></i>한 번 수색한 상자는 그 판에서 다시 채워지지 않음</td></tr>
+<tr><td data-l="항목">사망</td><td data-l="내용">이태원과 동일<i class="br"></i>주머니를 제외한 아이템 전부 손실</td></tr>
+</tbody></table>
+<h3>매칭</h3>
+<figure><img src="img/match.jpg" alt="매칭 화면" loading="lazy"><figcaption>매칭 화면</figcaption></figure>
+<ol class="steps">
+<li><b>외출에서 무법지대 선택</b><span>매칭이 시작되고 공사장으로 이동합니다.</span></li>
+<li><b>공사장에서 대기</b><span>대기 중에는 공사장 밖으로 나가거나 상자를 수색할 수 없습니다.</span></li>
+<li><b>게임 시작</b><span>인원이 모이면 10초 뒤 시작합니다.<i class="br"></i>팀마다 서로 떨어진 곳에서 출발합니다.</span></li>
+</ol>
+<table class="tb"><thead><tr><th>모인 인원</th><th>시작</th></tr></thead><tbody>
+<tr><td data-l="모인 인원">18명</td><td data-l="시작">바로 시작</td></tr>
+<tr><td data-l="모인 인원">15명 이상</td><td data-l="시작">3분 뒤 시작</td></tr>
+<tr><td data-l="모인 인원">12명 이상</td><td data-l="시작">5분 뒤 시작</td></tr>
+<tr><td data-l="모인 인원">11명 이하</td><td data-l="시작">계속 대기</td></tr>
+</tbody></table>
+<p>입장 시간이 끝났을 때 12명 이상이면 바로 시작합니다.<i class="br"></i>12명보다 적으면 생존지로 돌아갑니다.</p>
+<p>매칭 창은 <kbd>ESC</kbd>로 최소화하고 <kbd>L</kbd>로 다시 엽니다.<i class="br"></i>「매칭 취소」를 누르면 생존지로 돌아갑니다.</p>
+<h3>공중 보급</h3>
+<p>공사장 옥상의 노란 선 안에 30초 동안 있으면 공중 보급이 투하됩니다.<i class="br"></i>한 판에 한 번만 가능합니다.<i class="br"></i>투하되는 동안 맵 전체에 사이렌이 울리고, 지도에 위치가 표시됩니다.</p>
+<p>섭주 후원으로도 공중 보급이 투하됩니다.</p></section></article></div></section>
+<section class="page" id="p03" data-title="생존 시스템"><div class="page-title"><img class="bigico" src="img/c_p03.png" alt=""><div><div class="eyebrow">03 / SURVIVAL SYSTEM</div><h1>생존 시스템</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p03-a">체력과 보호막</a><a href="#p03-b">스테미나</a><a href="#p03-c">구르기와 파쿠르</a><a href="#p03-d">쓰러짐과 소생</a><a href="#p03-e">소리와 은신</a></aside><article class="article"><section class="block" id="p03-a"><h2>체력과 보호막</h2>
+<ul>
+<li>체력은 기본 100<i class="br"></i>외출 중에는 자연 회복되지 않음</li>
+<li>생존지와 거주 구역에서는 체력 자동 회복</li>
+<li>보호막은 방어구로 얻는 추가 체력<i class="br"></i>체력보다 먼저 감소</li>
+<li>보호막은 8초 동안 피해를 받지 않으면 회복</li>
+<li>방어력은 받는 피해를 최대 50%까지 감소</li>
+</ul>
+<h3>의료품 사용</h3>
+<p>손에 들고 우클릭하면 사용합니다.<i class="br"></i>사용 중 피해를 받거나 아이템을 바꾸면 취소됩니다.<i class="br"></i>가까이 있는 다른 유저를 바라보고 사용하면 그 유저를 치료합니다.</p></section>
+<section class="block" id="p03-b"><h2>스테미나</h2>
+<ul>
+<li>기본 125</li>
+<li>달리기, 구르기, 수색, 근접 공격에 소모</li>
+<li>잠시 쉬면 자동 회복</li>
+<li>모두 사용하면 일정량 회복할 때까지 달리기, 구르기, 공격 불가</li>
+</ul></section>
+<section class="block" id="p03-c"><h2>구르기와 파쿠르</h2>
+<table class="tb"><thead><tr><th>동작</th><th>내용</th></tr></thead><tbody>
+<tr><td data-l="동작">구르기 <kbd>Z</kbd></td><td data-l="내용">이동 방향으로 구르기<i class="br"></i>0.5초 무적</td></tr>
+<tr><td data-l="동작">파쿠르 <kbd>Space</kbd></td><td data-l="내용">담장, 난간 앞에서 점프<i class="br"></i>최대 2칸 높이</td></tr>
+</tbody></table></section>
+<section class="block" id="p03-d"><h2>쓰러짐과 소생</h2>
+<p>체력이 0이 되면 바로 사망하지 않고 쓰러집니다.<i class="br"></i>쓰러진 상태에서는 기어서 이동할 수 있습니다.</p>
+<table class="tb"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
+<tr><td data-l="항목">버티는 시간</td><td data-l="내용">처음 90초<i class="br"></i>여러 번 쓰러질수록 짧아지고, 기어서 이동하면 더 빨리 감소</td></tr>
+<tr><td data-l="항목">소생</td><td data-l="내용">쓰러진 사람에게 <kbd>우클릭</kbd>을 5초 동안 유지<i class="br"></i>파티원이 아니어도 가능</td></tr>
+<tr><td data-l="항목">소생 후</td><td data-l="내용">체력이 매우 낮으므로 바로 회복 필요</td></tr>
+<tr><td data-l="항목">자가 소생</td><td data-l="내용"><span class="it g3b"><i class="ic s" style="--x:14;--y:5"></i>자가 제세동기</span> 를 들고 우클릭</td></tr>
+<tr><td data-l="항목">포기</td><td data-l="내용"><kbd>G</kbd> 1.5초<i class="br"></i>즉시 사망</td></tr>
+<tr><td data-l="항목">파티 전원 쓰러짐</td><td data-l="내용">자가 소생 수단이 없으면 전원 사망</td></tr>
+</tbody></table></section>
+<section class="block" id="p03-e"><h2>소리와 은신</h2>
+<p>좀비는 소리가 난 곳으로 몰려옵니다.<i class="br"></i>보이스 채팅 소리도 듣습니다.</p>
+<table class="tb"><thead><tr><th>소리 크기</th><th>행동</th></tr></thead><tbody>
+<tr><td data-l="소리 크기">없음</td><td data-l="행동">웅크려 걷기</td></tr>
+<tr><td data-l="소리 크기">작음</td><td data-l="행동">걷기, 점프, 문 열기</td></tr>
+<tr><td data-l="소리 크기">보통</td><td data-l="행동">달리기, 근접 공격</td></tr>
+<tr><td data-l="소리 크기">큼</td><td data-l="행동">상자 수색, 빠른 수색</td></tr>
+</tbody></table>
+<h3>기습</h3>
+<p>근접 무기를 들고 웅크린 채 좀비 뒤로 접근하면 「기습」이 표시됩니다.<i class="br"></i>이때 <kbd>좌클릭</kbd>하면 소리 없이 처치합니다.</p></section></article></div></section>
+<section class="page" id="p04" data-title="전투 및 장비"><div class="page-title"><img class="bigico" src="img/c_p04.png" alt=""><div><div class="eyebrow">04 / COMBAT & EQUIPMENT</div><h1>전투 및 장비</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p04-a">근접 전투</a><a href="#p04-b">투척 무기</a><a href="#p04-c">방어구</a><a href="#p04-d">내구도와 수리</a></aside><article class="article"><section class="block" id="p04-a"><h2>근접 전투</h2>
+<table class="tb"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
+<tr><td data-l="항목">공격</td><td data-l="내용"><kbd>좌클릭</kbd></td></tr>
+<tr><td data-l="항목">연속 공격</td><td data-l="내용">0.6초 안에 다시 클릭<i class="br"></i>대부분 3연타</td></tr>
+<tr><td data-l="항목">공격 취소</td><td data-l="내용">휘두르기 전에 <kbd>우클릭</kbd></td></tr>
+<tr><td data-l="항목">부위 피해</td><td data-l="내용">머리를 맞히면 피해 증가, 팔다리는 감소</td></tr>
+<tr><td data-l="항목">치명타</td><td data-l="내용">피해 1.5배<i class="br"></i>치명타 능력치가 있는 장비나 특성이 필요</td></tr>
+</tbody></table>
+<h3>무기 유형</h3>
+<table class="tb"><thead><tr><th>유형</th><th>특징</th></tr></thead><tbody>
+<tr><td data-l="유형">칼</td><td data-l="특징">빠른 공격, 짧은 사거리</td></tr>
+<tr><td data-l="유형">방망이, 파이프</td><td data-l="특징">균형 잡힌 공격력과 속도</td></tr>
+<tr><td data-l="유형">대형 무기</td><td data-l="특징">높은 공격력, 느린 공격, 많은 스테미나 소모</td></tr>
+</tbody></table></section>
+<section class="block" id="p04-b"><h2>투척 무기</h2>
+<p>들고 <kbd>좌클릭</kbd>을 누르고 있다가 떼면 던집니다.<i class="br"></i>길게 누를수록 멀리 날아갑니다.<i class="br"></i>누르고 있는 중에 <kbd>우클릭</kbd>하면 취소됩니다.</p>
+<p>소리로 좀비를 유인하거나, 시야를 가리거나, 기절시킬 때 사용합니다.</p></section>
+<section class="block" id="p04-c"><h2>방어구</h2>
+<p>머리, 가슴, 팔, 정강이 4부위에 착용합니다.</p>
+<table class="tb"><thead><tr><th>능력치</th><th>설명</th></tr></thead><tbody>
+<tr><td data-l="능력치">방어력</td><td data-l="설명">받는 피해 감소</td></tr>
+<tr><td data-l="능력치">보호막</td><td data-l="설명">추가 체력</td></tr>
+<tr><td data-l="능력치">보호막 재생</td><td data-l="설명">보호막 회복 속도 증가</td></tr>
+<tr><td data-l="능력치">생명력, 스테미나</td><td data-l="설명">최대치 증가</td></tr>
+<tr><td data-l="능력치">공격력, 치명타</td><td data-l="설명">근접 공격 강화</td></tr>
+<tr><td data-l="능력치">스피드</td><td data-l="설명">이동 속도<i class="br"></i>무거운 장비는 감소</td></tr>
+<tr><td data-l="능력치">가방 칸, 주머니</td><td data-l="설명">착용 중 칸 증가</td></tr>
+</tbody></table></section>
+<section class="block" id="p04-d"><h2>내구도와 수리</h2>
+<p>무기는 때릴 때, 방어구는 맞을 때 내구도가 감소합니다.</p>
+<ul>
+<li><b>무기</b> – 내구도가 0이 되면 부서져 사라짐</li>
+<li><b>방어구</b> – 내구도가 0이 되면 능력치가 적용되지 않음<i class="br"></i>사라지지는 않음</li>
+</ul>
+<p><kbd>O</kbd>를 눌러 제작·수리 화면에서 수리합니다.<i class="br"></i>골드가 들고, 고급 등급부터는 <span class="it g1b"><i class="ic s" style="--x:3;--y:11"></i>고무판</span> 도 필요합니다.</p></section></article></div></section>
+<section class="page" id="p05" data-title="좀비 및 몬스터"><div class="page-title"><img class="bigico" src="img/c_p05.png" alt=""><div><div class="eyebrow">05 / INFECTED & BOSSES</div><h1>좀비 및 몬스터</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p05-a">좀비의 종류</a><a href="#p05-b">좀비의 특징</a></aside><article class="article"><section class="block" id="p05-a"><h2>좀비의 종류</h2>
+<div class="zoms three">
+<div class="zom"><img src="img/z_citizen.jpg" alt="일반 감염자" loading="lazy"><div><b>일반 감염자</b><p>가장 흔한 좀비입니다.<i class="br"></i>생김새에 따라 체력과 속도가 조금씩 다릅니다.</p></div></div>
+<div class="zom"><img src="img/z_brute.jpg" alt="특수 좀비" loading="lazy"><div><b>특수 좀비</b><p>일반 감염자보다 위험하고, 저마다 다른 능력이 있습니다.</p></div></div>
+<div class="zom"><img src="img/z_giant.jpg" alt="보스 좀비" loading="lazy"><div><b>보스 좀비</b><p>특정 지역에 등장하는 강력한 좀비입니다.<i class="br"></i>파티로 상대하는 것을 추천합니다.</p></div></div>
+</div></section>
+<section class="block" id="p05-b"><h2>좀비의 특징</h2>
+<ul>
+<li>시야와 소리로 생존자를 발견</li>
+<li>웅크리면 잘 들키지 않음</li>
+<li>놓치면 마지막으로 본 위치를 수색</li>
+<li>여러 마리가 추격하면 둘러싸며 접근</li>
+<li>2칸 높이 벽을 기어오름</li>
+<li>쓰러진 좀비가 다시 일어나기도 함<i class="br"></i>일어나기 전에 한 번 더 때리면 완전히 사망</li>
+<li>처치한 좀비의 시체는 수색 가능</li>
+</ul></section></article></div></section>
+<section class="page" id="p06" data-title="아이템 및 인벤토리"><div class="page-title"><img class="bigico" src="img/c_p06.png" alt=""><div><div class="eyebrow">06 / ITEMS & INVENTORY</div><h1>아이템 및 인벤토리</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p06-a">아이템 등급</a><a href="#p06-b">가방</a><a href="#p06-c">주머니</a><a href="#p06-d">보관함</a><a href="#p06-e">상자 수색</a><a href="#p06-f">카드키</a></aside><article class="article"><section class="block" id="p06-a"><h2>아이템 등급</h2>
+<div class="grades"><span class="g g0">일반</span> → <span class="g g1">고급</span> → <span class="g g2">유일</span> → <span class="g g3">전설</span></div>
+<p>오른쪽으로 갈수록 좋은 등급입니다.<i class="br"></i>가장 좋은 등급은 전설입니다.</p>
+<div class="grades"><span class="g g4">유물</span></div>
+<p>유물은 순서와 별개인 특수 등급입니다.<i class="br"></i>유물 장비에는 고유한 특수 능력이 있습니다.</p></section>
+<section class="block" id="p06-b"><h2>가방</h2>
+<figure><img src="img/bag_raid.jpg" alt="외출 중 가방 화면" loading="lazy"><figcaption>외출 중 가방 화면</figcaption></figure>
+<p>아이템마다 차지하는 칸이 다른 격자형 가방입니다.<i class="br"></i>가방 칸이 붙은 방어구를 착용하면 칸이 늘어납니다.</p>
+<h3>가방 조작키</h3>
+<table class="tb"><thead><tr><th>키</th><th>기능</th></tr></thead><tbody>
+<tr><td data-l="키"><kbd>E</kbd></td><td data-l="기능">가방 열기</td></tr>
+<tr><td data-l="키"><kbd>R</kbd></td><td data-l="기능">아이템 회전</td></tr>
+<tr><td data-l="키"><kbd>Q</kbd></td><td data-l="기능">버리기</td></tr>
+<tr><td data-l="키"><kbd>Alt</kbd> + 클릭</td><td data-l="기능">주머니에 넣기</td></tr>
+<tr><td data-l="키"><kbd>1</kbd> ~ <kbd>5</kbd></td><td data-l="기능">해당 슬롯 아이템과 교체</td></tr>
+<tr><td data-l="키">우클릭</td><td data-l="기능">사용, 분리, 버리기 메뉴</td></tr>
+</tbody></table></section>
+<section class="block" id="p06-c"><h2>주머니</h2>
+<p>사망해도 보존되는 공간입니다.<i class="br"></i>기본 0칸이고 확장권으로 최대 6칸까지 늘립니다.<i class="br"></i>무기와 방어구는 넣을 수 없습니다.</p>
+<table class="tb"><thead><tr><th>아이템</th><th>효과</th></tr></thead><tbody>
+<tr><td data-l="아이템"><span class="it g2b"><i class="ic s" style="--x:1;--y:10"></i>주머니 확장권</span></td><td data-l="효과">+1칸, 최대 3장</td></tr>
+<tr><td data-l="아이템"><span class="it g3b"><i class="ic s" style="--x:2;--y:10"></i>고급 주머니 확장권</span></td><td data-l="효과">+1칸, 최대 3장</td></tr>
+</tbody></table></section>
+<section class="block" id="p06-d"><h2>보관함</h2>
+<figure><img src="img/bag_lobby.jpg" alt="보관함 화면" loading="lazy"><figcaption>보관함 화면</figcaption></figure>
+<p>사망해도 안전한 창고입니다.<i class="br"></i>생존지와 거주 구역에서만 열 수 있습니다.<i class="br"></i>집에 보관함 상자를 설치하고 강화하면 칸이 늘어납니다.</p></section>
+<section class="block" id="p06-e"><h2>상자 수색</h2>
+<table class="tb"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
+<tr><td data-l="항목">수색</td><td data-l="내용">상자나 가구에 <kbd>우클릭</kbd></td></tr>
+<tr><td data-l="항목">빠른 수색</td><td data-l="내용"><kbd>Space</kbd> 유지<i class="br"></i>빨라지는 대신 소리가 커짐</td></tr>
+<tr><td data-l="항목">공유</td><td data-l="내용">여러 명이 함께 수색 가능<i class="br"></i>아이템은 먼저 가져간 사람이 획득</td></tr>
+<tr><td data-l="항목">리필</td><td data-l="내용">수색하고 5분 뒤<i class="br"></i>주변에 사람이 있으면 리필 안 됨<i class="br"></i>무법지대는 리필 없음</td></tr>
+</tbody></table></section>
+<section class="block" id="p06-f"><h2>카드키</h2>
+<figure><img src="img/carddoor.jpg" alt="카드키 문" loading="lazy"><figcaption>카드키 문<i class="br"></i>필요한 카드키가 표시됩니다.</figcaption></figure>
+<p>잠긴 문이나 금고를 여는 1회용 아이템입니다.<i class="br"></i>카드키마다 사용할 수 있는 장소가 정해져 있습니다.</p></section></article></div></section>
+<section class="page" id="p07" data-title="요리 및 제작"><div class="page-title"><img class="bigico" src="img/c_p07.png" alt=""><div><div class="eyebrow">07 / COOKING & CRAFTING</div><h1>요리 및 제작</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p07-a">음식과 요리</a><a href="#p07-b">제작</a></aside><article class="article"><section class="block" id="p07-a"><h2>음식과 요리</h2>
+<figure><img src="img/cook.jpg" alt="요리 화면" loading="lazy"><figcaption>요리 화면</figcaption></figure>
+<ul>
+<li>허기 없음<i class="br"></i>음식은 능력을 올려 주는 버프용</li>
+<li>음식 버프는 1개만 적용<i class="br"></i>새로 먹으면 교체</li>
+<li>음료는 스테미나 즉시 회복</li>
+</ul>
+<h3>요리하는 방법</h3>
+<ol class="steps">
+<li><b>싱크대 설치</b><span>가구점에서 싱크대를 구매해 집에 설치하고 우클릭합니다.</span></li>
+<li><b>요리 선택</b><span>만들 요리를 고르고 재료를 넣습니다.<i class="br"></i>보관함에 있는 재료도 사용됩니다.</span></li>
+<li><b>불 조절 미니게임</b><span>움직이는 막대를 표시된 칸에 맞춰 멈춥니다.<i class="br"></i>성공하면 음식을 2배로 획득합니다.<i class="br"></i>실패해도 기본 개수만큼 만들어집니다.</span></li>
+</ol></section>
+<section class="block" id="p07-b"><h2>제작</h2>
+<figure><img src="img/craft.jpg" alt="제작 화면" loading="lazy"><figcaption>제작 화면</figcaption></figure>
+<p><kbd>O</kbd>를 누르면 제작 화면이 열립니다.<i class="br"></i>재료와 골드가 필요합니다.<i class="br"></i>필요한 재료는 제작 화면에 표시됩니다.<i class="br"></i>보관함에 있는 재료도 사용됩니다.</p>
+<h3>등급별 제작 조건</h3>
+<p>등급이 높은 아이템을 제작하려면 더 좋은 집이 필요합니다.</p>
+<table class="tb"><thead><tr><th>제작 등급</th><th>필요한 집</th></tr></thead><tbody>
+<tr><td data-l="제작 등급"><span class="g g0">일반</span></td><td data-l="필요한 집">빈민층 이상</td></tr><tr><td data-l="제작 등급"><span class="g g1">고급</span></td><td data-l="필요한 집">중산층 이상</td></tr><tr><td data-l="제작 등급"><span class="g g2">유일</span></td><td data-l="필요한 집">프리미엄층 이상</td></tr><tr><td data-l="제작 등급"><span class="g g3">전설</span></td><td data-l="필요한 집">로얄층</td></tr>
+</tbody></table>
+<p>함께 사는 사람은 집주인의 집 등급으로 제작할 수 있습니다.<i class="br"></i>의료품은 약국에서도 제작할 수 있습니다.</p></section></article></div></section>
+<section class="page" id="p08" data-title="집 및 생활"><div class="page-title"><img class="bigico" src="img/c_p08.png" alt=""><div><div class="eyebrow">08 / HOME & LIFESTYLE</div><h1>집 및 생활</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p08-a">아파트 분양</a><a href="#p08-b">출입과 동거</a><a href="#p08-c">가구와 기계</a></aside><article class="article"><section class="block" id="p08-a"><h2>아파트 분양</h2>
+<p>관리실의 관리인을 통해 거주 구역으로 이동합니다.<i class="br"></i>빈집을 골라 분양받습니다.<i class="br"></i>1인 1채만 보유할 수 있습니다.</p>
+<figure><img src="img/map_town.jpg" alt="거주 구역 지도" loading="lazy"><figcaption>거주 구역 지도</figcaption></figure>
+<table class="tb"><thead><tr><th>등급</th><th>층</th><th>분양가</th><th>확장</th></tr></thead><tbody>
+<tr><td data-l="등급">빈민층</td><td data-l="층">1~5층</td><td data-l="분양가"><span class="won"><i></i>100,000</span></td><td data-l="확장">불가</td></tr>
+<tr><td data-l="등급">중산층</td><td data-l="층">6~10층</td><td data-l="분양가"><span class="won"><i></i>1,000,000</span></td><td data-l="확장">1단계</td></tr>
+<tr><td data-l="등급">프리미엄층</td><td data-l="층">11~14층</td><td data-l="분양가"><span class="won"><i></i>5,000,000</span></td><td data-l="확장">2단계</td></tr>
+<tr><td data-l="등급">로얄층</td><td data-l="층">옥상</td><td data-l="분양가"><span class="won"><i></i>10,000,000</span></td><td data-l="확장">처음부터 전체 사용</td></tr>
+</tbody></table>
+<p>분양받은 집과 같은 이름의 칭호를 사용할 수 있습니다.</p>
+<h3>이사</h3>
+<p>기존 집을 먼저 판매해야 합니다.<i class="br"></i>분양가와 확장 비용의 90%를 돌려받습니다.<i class="br"></i>가구는 사라지지 않습니다.</p></section>
+<section class="block" id="p08-b"><h2>출입과 동거</h2>
+<figure class="half"><img src="img/elevator.jpg" alt="승강기 화면" loading="lazy"><figcaption>승강기 층 선택 화면</figcaption></figure>
+<ul>
+<li>동 입구 승강기에서 층을 선택해 출입</li>
+<li>집주인 외 최대 3명까지 동거 가능<i class="br"></i>가구와 보관함을 함께 사용</li>
+</ul></section>
+<section class="block" id="p08-c"><h2>가구와 기계</h2>
+<p>가구점에서 구매하고, 집에서 <kbd>B</kbd>를 눌러 설치합니다.</p>
+<table class="tb"><thead><tr><th>가구</th><th>기능</th></tr></thead><tbody>
+<tr><td data-l="가구">싱크대</td><td data-l="기능">요리</td></tr>
+<tr><td data-l="가구">작업대</td><td data-l="기능">제작과 수리</td></tr>
+<tr><td data-l="가구">보관함 상자</td><td data-l="기능">보관함 칸 증가</td></tr>
+<tr><td data-l="가구">기계</td><td data-l="기능">시간이 지나면 돈이나 아이템 생산<i class="br"></i>직접 수거해야 하고, 가득 차면 멈춤</td></tr>
+</tbody></table></section></article></div></section>
+<section class="page" id="p09" data-title="성장 시스템"><div class="page-title"><img class="bigico" src="img/c_p09.png" alt=""><div><div class="eyebrow">09 / PROGRESSION</div><h1>성장 시스템</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p09-a">경험치와 레벨</a><a href="#p09-b">특성</a><a href="#p09-c">퀘스트</a><a href="#p09-d">도전과제와 도감</a></aside><article class="article"><section class="block" id="p09-a"><h2>경험치와 레벨</h2>
+<ul>
+<li>수색, 좀비 처치, 탈출로 경험치 획득</li>
+<li>좀비 처치 경험치는 가까이 있는 파티원과 나눔</li>
+<li>최고 레벨 50<i class="br"></i>레벨업마다 특성 포인트 1개</li>
+<li>사망하거나 시간을 초과하면 경험치 감소<i class="br"></i>레벨이 높을수록 더 많이 감소하고, 레벨은 내려가지 않음</li>
+</ul></section>
+<section class="block" id="p09-b"><h2>특성</h2>
+<figure><img src="img/trait.jpg" alt="특성 화면" loading="lazy"><figcaption>특성 화면 <kbd>K</kbd></figcaption></figure>
+<table class="tb"><thead><tr><th>계열</th><th>내용</th></tr></thead><tbody>
+<tr><td data-l="계열">체력 · 버티기</td><td data-l="내용">체력, 회복, 쓰러졌을 때 버티는 능력 강화</td></tr>
+<tr><td data-l="계열">이동 · 공격</td><td data-l="내용">이동 속도, 구르기, 근접 공격 강화</td></tr>
+<tr><td data-l="계열">파밍 · 살림</td><td data-l="내용">수색 속도, 가방 칸, 내구도 관리 강화</td></tr>
+</tbody></table>
+<div class="callout"><b>특성은 초기화할 수 없습니다.</b> <span class="nl">50레벨이 되어도 전부 찍을 수 없으니 계열을 골라 투자하세요.</span></div></section>
+<section class="block" id="p09-c"><h2>퀘스트</h2>
+<table class="tb"><thead><tr><th>종류</th><th>내용</th></tr></thead><tbody>
+<tr><td data-l="종류">메인 퀘스트</td><td data-l="내용">공사장 반장에게서 시작<i class="br"></i>순서대로 진행</td></tr>
+<tr><td data-l="종류">서브 퀘스트</td><td data-l="내용">생존지 할머니에게서 시작</td></tr>
+<tr><td data-l="종류">반복 퀘스트</td><td data-l="내용">준비 중</td></tr>
+</tbody></table>
+<p>진행 상황은 <kbd>J</kbd>를 눌러 확인합니다.</p></section>
+<section class="block" id="p09-d"><h2>도전과제와 도감</h2>
+<figure><img src="img/dogam.jpg" alt="도감 화면" loading="lazy"><figcaption>도감 화면 <kbd>G</kbd></figcaption></figure>
+<table class="tb"><thead><tr><th>기능</th><th>내용</th></tr></thead><tbody>
+<tr><td data-l="기능">도전과제 <kbd>H</kbd></td><td data-l="내용">달성 조건은 비공개<i class="br"></i>일부는 달성 시 트로피 지급</td></tr>
+<tr><td data-l="기능">아이템 도감 <kbd>G</kbd></td><td data-l="내용">처음 획득한 아이템 자동 등록<i class="br"></i>등록 수에 따라 보상 지급<i class="br"></i>보상은 「받기」를 눌러 수령</td></tr>
+</tbody></table></section></article></div></section>
+<section class="page" id="p10" data-title="커뮤니티 및 경제"><div class="page-title"><img class="bigico" src="img/c_p10.png" alt=""><div><div class="eyebrow">10 / COMMUNITY & ECONOMY</div><h1>커뮤니티 및 경제</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p10-a">파티와 친구</a><a href="#p10-b">채팅과 핑</a><a href="#p10-c">거래소와 우편함</a><a href="#p10-d">상점</a></aside><article class="article"><section class="block" id="p10-a"><h2>파티와 친구</h2>
+<table class="tb"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
+<tr><td data-l="항목">파티 인원</td><td data-l="내용">최대 3명</td></tr>
+<tr><td data-l="항목">파티 초대</td><td data-l="내용"><kbd>P</kbd> 또는 <code>/파티 초대 닉네임</code>. 파티장만 가능</td></tr>
+<tr><td data-l="항목">수락 / 거절</td><td data-l="내용"><kbd>Y</kbd> / <kbd>N</kbd></td></tr>
+<tr><td data-l="항목">아군 피해</td><td data-l="내용">없음</td></tr>
+<tr><td data-l="항목">친구 <kbd>N</kbd></td><td data-l="내용">친구 접속 확인, 파티 초대</td></tr>
+<tr><td data-l="항목">상대 정보 <kbd>X</kbd></td><td data-l="내용">다른 생존자를 바라보고 누르기</td></tr>
+<tr><td data-l="항목">랭킹 <kbd>Y</kbd></td><td data-l="내용">레벨 순위 1~50위</td></tr>
+<tr><td data-l="항목">닉네임</td><td data-l="내용">한글 2~8자<i class="br"></i>한 번 정하면 변경 불가</td></tr>
+</tbody></table></section>
+<section class="block" id="p10-b"><h2>채팅과 핑</h2>
+<table class="tb"><thead><tr><th>기능</th><th>사용법</th></tr></thead><tbody>
+<tr><td data-l="기능">채팅 탭</td><td data-l="사용법">전체, 파티, 귓속말<i class="br"></i><kbd>Tab</kbd>으로 전환</td></tr>
+<tr><td data-l="기능">귓속말</td><td data-l="사용법"><code>/귓 닉네임 할말</code></td></tr>
+<tr><td data-l="기능">확성기</td><td data-l="사용법">확성기를 들고 우클릭하거나 <code>/확성기 할말</code>. 전체 채널에 알림</td></tr>
+<tr><td data-l="기능">핑</td><td data-l="사용법">휠 클릭<i class="br"></i>파티원에게만 표시</td></tr>
+<tr><td data-l="기능">보이스</td><td data-l="사용법">근거리 음성<i class="br"></i>좀비도 들음</td></tr>
+</tbody></table></section>
+<section class="block" id="p10-c"><h2>거래소와 우편함</h2>
+<p>거래소는 <kbd>V</kbd> 또는 편의점 알바생에게서 이용합니다.<i class="br"></i>외출 중에는 이용할 수 없습니다.</p>
+<table class="tb"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
+<tr><td data-l="항목">판매 방식</td><td data-l="내용">경매, 즉시 구매</td></tr>
+<tr><td data-l="항목">등록 시간</td><td data-l="내용">1시간, 3시간, 6시간</td></tr>
+<tr><td data-l="항목">수수료</td><td data-l="내용">10%</td></tr>
+<tr><td data-l="항목">등록 취소</td><td data-l="내용">불가</td></tr>
+<tr><td data-l="항목">구매·유찰 아이템</td><td data-l="내용">우편함 <kbd>U</kbd>으로 지급</td></tr>
+<tr><td data-l="항목">판매 대금</td><td data-l="내용">거래소에서 「받기」를 눌러 수령</td></tr>
+</tbody></table></section>
+<section class="block" id="p10-d"><h2>상점</h2>
+<table class="tb"><thead><tr><th>상점</th><th>구매</th><th>판매</th></tr></thead><tbody>
+<tr><td data-l="상점">편의점</td><td data-l="구매">음식, 음료</td><td data-l="판매">식품, 판매품</td></tr>
+<tr><td data-l="상점">약국</td><td data-l="구매">치료 재료</td><td data-l="판매">의료품</td></tr>
+<tr><td data-l="상점">철물점</td><td data-l="구매">재료</td><td data-l="판매">장비, 재료</td></tr>
+<tr><td data-l="상점">가구점</td><td data-l="구매">가구, 기계</td><td data-l="판매">없음</td></tr>
+</tbody></table>
+<ul>
+<li>하루 구매 수량 제한<i class="br"></i>자정에 초기화</li>
+<li>장비는 남은 내구도가 많을수록 비싸게 판매</li>
+</ul></section></article></div></section>
+<section class="page" id="p11" data-title="UI 및 조작법"><div class="page-title"><img class="bigico" src="img/c_p11.png" alt=""><div><div class="eyebrow">11 / USER INTERFACE</div><h1>UI 및 조작법</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p11-a">메뉴</a><a href="#p11-b">전체 조작키</a><a href="#p11-c">지도와 미니맵</a></aside><article class="article"><section class="block" id="p11-a"><h2>메뉴</h2>
+<figure class="half"><img src="img/menu.jpg" alt="메뉴 화면" loading="lazy"><figcaption>메뉴 화면 <kbd>ESC</kbd></figcaption></figure>
+<p><kbd>ESC</kbd>를 누르면 메뉴가 열립니다.<i class="br"></i>주요 기능은 메뉴나 단축키로 열 수 있습니다.</p></section>
+<section class="block" id="p11-b"><h2>전체 조작키</h2>
+<p>설정 → 조작 → 「사이렌」, 「사이렌 전투」에서 변경할 수 있습니다.<i class="br"></i>상황별 조작키 중 일부는 고정입니다.</p>
+<h3>메뉴</h3>
+<div class="keygrid">
+<div><kbd>E</kbd>가방</div><div><kbd>K</kbd>특성</div><div><kbd>J</kbd>퀘스트</div><div><kbd>H</kbd>도전과제</div><div><kbd>G</kbd>도감</div><div><kbd>O</kbd>제작·수리</div><div><kbd>I</kbd>내 정보</div><div><kbd>N</kbd>친구</div><div><kbd>P</kbd>파티</div><div><kbd>Y</kbd>랭킹</div><div><kbd>M</kbd>지도</div><div><kbd>U</kbd>우편함</div><div><kbd>V</kbd>거래소</div><div><kbd>B</kbd>내 집 (집 안에서만)</div>
+</div>
+<h3>이동과 전투</h3>
+<div class="keygrid">
+<div><kbd>좌클릭</kbd>공격</div><div><kbd>우클릭</kbd>사용, 수색</div><div><kbd>Z</kbd>구르기</div><div><kbd>F</kbd>손전등</div><div><kbd>1~5</kbd>슬롯 선택</div><div><kbd>휠 클릭</kbd>핑</div><div><kbd>X</kbd>상대 정보</div>
+</div>
+<h3>상황별 조작키</h3>
+<table class="tb keys"><thead><tr><th>상황</th><th>키</th><th>기능</th></tr></thead><tbody>
+<tr><td data-l="상황">투척 무기</td><td data-l="키"><kbd>좌클릭</kbd> 누르고 떼기</td><td data-l="기능">던지기 (우클릭으로 취소)</td></tr>
+<tr><td data-l="상황">웅크리고 좀비 뒤</td><td data-l="키"><kbd>좌클릭</kbd></td><td data-l="기능">기습</td></tr>
+<tr><td data-l="상황">휘두르기 직전</td><td data-l="키"><kbd>우클릭</kbd></td><td data-l="기능">공격 취소</td></tr>
+<tr><td data-l="상황">상자 수색</td><td data-l="키"><kbd>Space</kbd> 유지</td><td data-l="기능">빠른 수색</td></tr>
+<tr><td data-l="상황">동료 쓰러짐</td><td data-l="키"><kbd>우클릭</kbd> 5초</td><td data-l="기능">소생</td></tr>
+<tr><td data-l="상황">내가 쓰러짐</td><td data-l="키"><kbd>G</kbd> 1.5초</td><td data-l="기능">포기</td></tr>
+<tr><td data-l="상황">내가 쓰러짐</td><td data-l="키">자가 제세동기 들고 <kbd>우클릭</kbd></td><td data-l="기능">자가 소생</td></tr>
+<tr><td data-l="상황">무법지대 매칭</td><td data-l="키"><kbd>L</kbd></td><td data-l="기능">최소화한 매칭 창 열기</td></tr>
+<tr><td data-l="상황">파티 초대</td><td data-l="키"><kbd>Y</kbd> / <kbd>N</kbd></td><td data-l="기능">수락 / 거절</td></tr>
+<tr><td data-l="상황">가방</td><td data-l="키"><kbd>R</kbd> / <kbd>Q</kbd></td><td data-l="기능">회전 / 버리기</td></tr>
+<tr><td data-l="상황">지도</td><td data-l="키">휠 / 드래그</td><td data-l="기능">확대·축소 / 이동</td></tr>
+<tr><td data-l="상황">채팅</td><td data-l="키"><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td data-l="기능">다음 탭 / 이전 탭</td></tr>
+</tbody></table></section>
+<section class="block" id="p11-c"><h2>지도와 미니맵</h2>
+<ul>
+<li><kbd>M</kbd> 지도 열기<i class="br"></i>위쪽 탭으로 지역 전환</li>
+<li>내 위치, 파티원, 탈출구 표시</li>
+<li>지도 위쪽이 북쪽</li>
+</ul></section></article></div></section>
+<section class="page" id="p12" data-title="후원 보상"><div class="page-title"><img class="bigico" src="img/c_p12.png" alt=""><div><div class="eyebrow">12 / SUPPORT REWARDS</div><h1>후원 보상</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p12-a">유저 후원</a><a href="#p12-b">섭주 후원</a><a href="#p12-c">보급 상자</a></aside><article class="article"><section class="block" id="p12-a"><h2>유저 후원</h2>
+<p>후원받은 스트리머에게 바로 적용됩니다.</p>
+<table class="tb"><thead><tr><th>후원 수량</th><th>보상</th></tr></thead><tbody>
+<tr><td data-l="후원 수량">100개</td><td data-l="보상"><span class="it g1b"><i class="ic s" style="--x:6;--y:12"></i>일반 보급 상자</span> ×1</td></tr>
+<tr><td data-l="후원 수량">300개</td><td data-l="보상">외출 시간 +60초 (외출 중에만 적용)</td></tr>
+<tr><td data-l="후원 수량">500개</td><td data-l="보상"><span class="it g3b"><i class="ic s" style="--x:7;--y:12"></i>고급 보급 상자</span> ×1</td></tr>
+<tr><td data-l="후원 수량">4,444개</td><td data-l="보상">외출 중이면 즉시 사망 + 전체 유저에게 <span class="it g3b"><i class="ic s" style="--x:7;--y:12"></i>고급 보급 상자</span> ×1</td></tr>
+</tbody></table></section>
+<section class="block" id="p12-b"><h2>섭주 후원</h2>
+<table class="tb"><thead><tr><th>후원 수량</th><th>보상</th></tr></thead><tbody>
+<tr><td data-l="후원 수량">300개</td><td data-l="보상">뽑기판 1회<i class="br"></i>칸을 선택해 나온 보상 획득</td></tr>
+<tr><td data-l="후원 수량">500개</td><td data-l="보상">전체 유저에게 <span class="it g3b"><i class="ic s" style="--x:7;--y:12"></i>고급 보급 상자</span> ×1</td></tr>
+<tr><td data-l="후원 수량">1,000개</td><td data-l="보상">무법지대 공중 보급 투하</td></tr>
+</tbody></table></section>
+<section class="block" id="p12-c"><h2>보급 상자</h2>
+<p>들고 우클릭하면 열리고, 보상 1종을 획득합니다.<i class="br"></i>고급 보급 상자가 더 좋은 구성입니다.<i class="br"></i>가방이 가득 차면 보상은 우편함으로 들어옵니다.</p></section></article></div></section>
+
+<nav class="pn" id="pn" aria-label="이전, 다음 분류"></nav>
+<div class="footer">SIREN : 사이렌 생존자 위키 · 2026년 12월 27일 기준. 게임 업데이트에 따라 내용이 달라질 수 있습니다.</div>
+</main>
+</div>
+<dialog id="lb"><img alt=""></dialog>
+<script>
+(function(){
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const pages=$$('.page'),nav=$$('#nav a'),side=$('#sidebar'),shade=$('#shade'),btn=$('#menuBtn');
+const menu=o=>{side.classList.toggle('open',o);shade.classList.toggle('on',o);btn.setAttribute('aria-expanded',o)};
+btn.onclick=()=>menu(!side.classList.contains('open'));shade.onclick=()=>menu(false);
+let cur='home';
+function flash(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}
+function go(id,el){
+ const t=document.getElementById(id)||$('#home'),pg=t.closest('.page')||$('#home');cur=pg.id;
+ pages.forEach(p=>p.classList.toggle('active',p===pg));nav.forEach(a=>{const on=a.dataset.page===pg.id;a.classList.toggle('active',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ $('#crumb').textContent=pg.dataset.title;menu(false);
+ const i=pages.indexOf(pg),pv=pages[i-1],nx=pages[i+1],mk=(p,c,l)=>p?'<a class="'+c+'" href="#'+p.id+'"><small>'+l+'</small>'+p.dataset.title+'</a>':'';
+ $('#pn').innerHTML=mk(pv,'pv','이전')+mk(nx,'nx','다음');
+ const to=el||(t===pg?null:t);if(!to){scrollTo({top:0,behavior:'instant'});return}
+ for(let d=to.parentElement;d;d=d.parentElement)if(d.tagName==='DETAILS')d.open=true;
+ requestAnimationFrame(()=>{const y=to.getBoundingClientRect().top+scrollY-(el?110:78);scrollTo({top:y,behavior:'instant'});if(el)flash(el)});
+}
+const here=()=>go(decodeURIComponent(location.hash.slice(1))||'home');
+addEventListener('hashchange',here);
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
+ const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();here()}
+ const im=e.target.closest('figure img');if(im){const d=$('#lb');$('img',d).src=im.src;$('img',d).alt=im.alt;d.showModal()}
+});
+$('#lb').onclick=()=>$('#lb').close();
+// 목차 표시
+const links=new Map($$('.toc a').map(a=>[a.getAttribute('href').slice(1),a]));
+let tick=0;addEventListener('scroll',()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const bs=$$('.page.active .block');let on=bs[0];for(const b of bs)if(b.getBoundingClientRect().top<150)on=b;if(!on)return;links.forEach((a,k)=>a.classList.toggle('on',k===on.id))})},{passive:true});
+// 찾기
+const norm=s=>s.toLowerCase().replace(/\s+/g,'');
+let idx=null;
+function build(){idx=[];$$('.page').forEach(p=>{
+ $$('.block',p).forEach(b=>{const h=$('h2',b).textContent;idx.push({t:h,w:p.dataset.title,el:null,id:b.id,k:norm(h),x:'',r:0});
+  $$('.en',b).forEach(n=>idx.push({t:n.dataset.n,w:p.dataset.title+' › '+h,el:n,id:b.id,k:norm(n.dataset.n),x:'',r:1}));
+  $$('h3,h4,.zom>div>b,.qh b,.fd>summary>span:first-child',b).forEach(n=>{if(n.closest('.en'))return;const s=n.textContent.trim();if(s)idx.push({t:s,w:p.dataset.title+' › '+h,el:n,id:b.id,k:norm(s),x:'',r:2})});
+  $$('p,li,tr',b).forEach(n=>{if(n.closest('.en')||n.closest('.chips'))return;const s=(n.cells?[...n.cells].map(c=>c.textContent.trim()).filter(Boolean).join(' · '):n.textContent).replace(/\s+/g,' ').trim();if(s.length>3)idx.push({t:h,w:p.dataset.title,el:n,id:b.id,k:norm(s),x:s,r:3})})})})}
+const q=$('#q'),res=$('#res');let list=[],sel=-1;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function find(){const v=norm(q.value);if(!v){res.hidden=true;return}if(!idx)build();
+ const seen={};list=idx.filter(o=>o.k.includes(v)).map(o=>({o,s:o.r*10+(o.k===v?-8:o.k.startsWith(v)?-4:0)})).sort((a,b)=>a.s-b.s).map(a=>a.o).filter(o=>{const k=o.r===3?o.id+'|'+(seen[o.id+'n']=(seen[o.id+'n']||0)+1):o.t+o.w;if(o.r===3&&seen[o.id+'n']>2)return false;if(seen[k])return false;return seen[k]=1}).slice(0,24);
+ sel=-1;res.hidden=false;
+ res.innerHTML=list.length?list.map((o,i)=>{let x='';if(o.x){const raw=q.value.trim();let p=o.x.indexOf(raw);const st=Math.max(0,p-24);x=esc(o.x.slice(st,st+90));if(p>=0)x=x.replace(esc(raw),'<mark>'+esc(raw)+'</mark>')}return '<a href="#'+o.id+'" data-i="'+i+'"><small>'+esc(o.w)+'</small><b>'+esc(o.t)+'</b>'+(x?'<small>'+x+'</small>':'')+'</a>'}).join(''):'<p>찾는 내용이 없습니다. 다른 낱말로 찾아보세요.</p>'}
+function pick(i){const o=list[i];if(!o)return;res.hidden=true;q.blur();history.pushState(null,'','#'+o.id);go(o.id,o.el)}
+q.addEventListener('input',find);q.addEventListener('focus',()=>{if(q.value)find()});
+q.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();pick(Math.max(sel,0))}else if(e.key==='Escape'){res.hidden=true}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const as=$$('a',res);if(!as.length)return;sel=(sel+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as.forEach((a,i)=>a.classList.toggle('on',i===sel));as[sel].scrollIntoView({block:'nearest'})}});
+res.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();e.stopPropagation();pick(+a.dataset.i)}});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search'))res.hidden=true});
+// 아이템 거르기
+const f=$('#flt');if(f){const sec=f.closest('.block'),fds=$$('.fd',sec);f.addEventListener('input',()=>{const v=norm(f.value);let n=0;fds.forEach(d=>{let c=0;$$('.en',d).forEach(x=>{const ok=!v||norm(x.dataset.n).includes(v);x.hidden=!ok;if(ok)c++});d.hidden=!!v&&!c;d.open=!!v&&c>0;n+=c});$('#fltn').textContent=v?(n?n+'개를 찾았습니다.':'찾는 아이템이 없습니다. 무기와 방어구는 「전투 및 장비」에 있습니다.'):''})}
+here();
+})();
+</script>
+</body>
+</html>
