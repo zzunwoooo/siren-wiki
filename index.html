@@ -67,7 +67,7 @@ h1,h2,h3,h4,p{margin-top:0}
 .block h4{font-size:16.5px;margin:0 0 8px}.block h4.sub{margin:22px 0 6px;color:var(--soft)}
 .block p,.block li{color:var(--soft)}.block p{margin-bottom:14px}.block>p,.block>ul{max-width:46em}.block>:last-child{margin-bottom:0}
 .block b{color:var(--text)}.block ul,.block ol{padding-left:22px;margin:8px 0 16px}.block li{margin:5px 0}.block li::marker{color:var(--purple)}
-.block p a,.block li a,.ew a{color:#c9a9ff;text-decoration:underline;text-underline-offset:3px}
+.block p a,.block li a,.block td a,.ew a{color:#c9a9ff;text-decoration:underline;text-underline-offset:3px}
 .block ul.plain{list-style:none;padding:0}.block ul.plain li{padding:12px 0;border-bottom:1px solid #ffffff10;margin:0}
 .block ol.steps{list-style:none;padding:0;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:4px 0 14px 50px;margin:0}.steps li:before{content:counter(s);position:absolute;left:0;top:5px;width:34px;height:34px;border-radius:50%;background:#46335f;color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}.steps li:not(:last-child):after{content:"";position:absolute;left:16px;top:43px;bottom:0;width:2px;background:#46335f}
 .steps>li>b,.rules b{display:block;font-size:17px}.steps>li>span,.rules span{display:block}
@@ -90,7 +90,7 @@ code{background:#2b2534;border-radius:5px;padding:2px 7px;font-size:15px;color:#
 .ic{--s:52px;display:block;flex:none;width:var(--s);height:var(--s);border-radius:9px;background:#16141d url(img/icons.jpg) calc(var(--x)*var(--s)*-1) calc(var(--y)*var(--s)*-1)/calc(var(--s)*20) auto}.ic.s{--s:28px;border-radius:6px}
 .it{display:inline-flex;align-items:center;gap:7px;background:#211d2a;border:1px solid var(--line);border-radius:8px;padding:2px 10px 2px 3px;font-size:14.5px;line-height:1.45;color:var(--text);vertical-align:middle;margin:2px 1px;font-weight:500}.it b{font-weight:800}.it.txt{padding:5px 11px;min-height:34px}
 .g1b{border-color:#7fd39a55}.g2b{border-color:#7db4ff66}.g3b{border-color:#f0c55680}.g4b{border-color:#ff7d8480}.g1b,.g1b b{color:#b5ecc6}.g2b,.g2b b{color:#b9d6ff}.g3b,.g3b b{color:#ffe09a}.g4b,.g4b b{color:#ffb4b8}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips .it{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips .it{margin:0}.chips+p{margin-top:16px}
 .won{white-space:nowrap;font-weight:700;color:#ffe2a0;font-variant-numeric:tabular-nums}.won i{display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e0a52f 60%,#a86f12);margin-right:5px;vertical-align:-1.5px}
 .fd{border:1px solid var(--line);border-radius:11px;margin:9px 0;background:#1f1c28}.fd>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:52px;font-weight:700;font-size:17px;line-height:1.4}.fd>summary::-webkit-details-marker{display:none}.fd>summary:after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border:solid var(--purple);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-5px}.fd[open]>summary:after{transform:rotate(225deg);margin-top:5px}.fd>summary:hover{background:#292136;border-radius:11px}.fd>summary>span:first-child{flex:none}.fd>summary em{font-style:normal;font-weight:400;font-size:14.5px;color:var(--muted)}.fb{padding:6px 16px 16px;border-top:1px solid var(--line)}
 .box{padding:16px 0;border-bottom:1px solid #ffffff12}.box:last-child{border:0;padding-bottom:0}.row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;margin:8px 0;align-items:start}.row>.g{text-align:center;margin-top:4px;padding:0}
@@ -191,7 +191,8 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 <li><b>파밍</b><span>상자, 가구, 좀비 시체를 수색해 아이템을 획득합니다.</span></li>
 <li><b>탈출</b><span>탈출구에서 버튼을 누르고 60초를 버티면 셔터가 열립니다.</span></li>
 <li><b>정비</b><span>아이템을 판매하거나 제작에 사용합니다.<i class="br"></i>레벨이 오르면 특성을 찍습니다.</span></li>
-</ol></section>
+</ol>
+<p>처음 접속하면 튜토리얼이 자동으로 시작됩니다.<i class="br"></i>안내판을 따라가 반장과 대화하고 닉네임을 정하면 생존지에 도착합니다.</p></section>
 <section class="block" id="p02-b"><h2>생존지</h2>
 <p>좀비가 없는 안전구역입니다.<i class="br"></i>체력이 자동으로 회복되고, 보관함을 사용할 수 있습니다.</p>
 <h3>NPC</h3>
@@ -231,13 +232,14 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 <li><b>60초 버티기</b><span>사이렌이 울리고 주변 좀비가 몰려옵니다.</span></li>
 <li><b>셔터 통과</b><span>셔터가 20초 동안 열립니다.<i class="br"></i>셔터로 들어가면 탈출 성공입니다.</span></li>
 </ol>
-<div class="callout">다른 사람이 연 셔터로도 탈출할 수 있습니다.<i class="br"></i>버튼은 셔터가 닫히고 1분 뒤 다시 누를 수 있습니다.</div></section>
+<div class="callout">다른 사람이 연 셔터로도 탈출할 수 있습니다.<i class="br"></i>쓰러져서 기어가는 중에도 버튼을 누르고 탈출할 수 있습니다.<i class="br"></i>버튼은 셔터가 닫히고 1분 뒤 다시 누를 수 있습니다.</div></section>
 <section class="block" id="p02-f"><h2>무법지대</h2>
 <table class="tb"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
 <tr><td data-l="항목">여는 시간</td><td data-l="내용">2시간마다 (0시, 2시, 4시 …)<i class="br"></i>열리면 화면 중앙에 알림<i class="br"></i>남은 시간은 외출 준비 화면에 표시</td></tr>
 <tr><td data-l="항목">입장 가능 시간</td><td data-l="내용">열린 뒤 10분</td></tr>
 <tr><td data-l="항목">인원</td><td data-l="내용">한 판 18명 (3명씩 6팀)</td></tr>
 <tr><td data-l="항목">혼자·2인 파티</td><td data-l="내용">다른 생존자와 자동으로 한 팀<i class="br"></i>같이 온 파티는 갈라지지 않음</td></tr>
+<tr><td data-l="항목">1인 매칭</td><td data-l="내용">팀원 없이 혼자 한 팀으로 참여<i class="br"></i>파티가 없을 때 외출 준비 화면에서 무법지대를 고르고 「1인 매칭」 체크</td></tr>
 <tr><td data-l="항목">팀원 피해</td><td data-l="내용">없음</td></tr>
 <tr><td data-l="항목">제한 시간</td><td data-l="내용">25분<i class="br"></i>매칭 대기 시간은 제외</td></tr>
 <tr><td data-l="항목">탈출구</td><td data-l="내용">서쪽게이트, 동쪽게이트<i class="br"></i>여는 방법은 이태원과 동일</td></tr>
@@ -254,10 +256,13 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 <table class="tb"><thead><tr><th>모인 인원</th><th>시작</th></tr></thead><tbody>
 <tr><td data-l="모인 인원">18명</td><td data-l="시작">바로 시작</td></tr>
 <tr><td data-l="모인 인원">15명 이상</td><td data-l="시작">3분 뒤 시작</td></tr>
-<tr><td data-l="모인 인원">12명 이상</td><td data-l="시작">5분 뒤 시작</td></tr>
-<tr><td data-l="모인 인원">11명 이하</td><td data-l="시작">계속 대기</td></tr>
+<tr><td data-l="모인 인원">12명 이상</td><td data-l="시작">4분 뒤 시작</td></tr>
+<tr><td data-l="모인 인원">10명 이상</td><td data-l="시작">5분 뒤 시작</td></tr>
+<tr><td data-l="모인 인원">7명 이상</td><td data-l="시작">6분 뒤 시작</td></tr>
+<tr><td data-l="모인 인원">6명 이하</td><td data-l="시작">계속 대기</td></tr>
 </tbody></table>
-<p>입장 시간이 끝났을 때 12명 이상이면 바로 시작합니다.<i class="br"></i>12명보다 적으면 생존지로 돌아갑니다.</p>
+<p>1인 매칭으로 참여한 사람은 3명으로 계산합니다.</p>
+<p>입장 시간이 끝났을 때 6명 이상이면 바로 시작합니다.<i class="br"></i>6명보다 적으면 생존지로 돌아갑니다.</p>
 <p>매칭 창은 <kbd>ESC</kbd>로 최소화하고 <kbd>L</kbd>로 다시 엽니다.<i class="br"></i>「매칭 취소」를 누르면 생존지로 돌아갑니다.</p>
 <h3>공중 보급</h3>
 <p>공사장 옥상의 노란 선 안에 30초 동안 있으면 공중 보급이 투하됩니다.<i class="br"></i>한 판에 한 번만 가능합니다.<i class="br"></i>투하되는 동안 맵 전체에 사이렌이 울리고, 지도에 위치가 표시됩니다.</p>
@@ -289,22 +294,22 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 <table class="tb"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
 <tr><td data-l="항목">버티는 시간</td><td data-l="내용">처음 90초<i class="br"></i>여러 번 쓰러질수록 짧아지고, 기어서 이동하면 더 빨리 감소</td></tr>
 <tr><td data-l="항목">소생</td><td data-l="내용">쓰러진 사람에게 <kbd>우클릭</kbd>을 5초 동안 유지<i class="br"></i>파티원이 아니어도 가능</td></tr>
-<tr><td data-l="항목">소생 후</td><td data-l="내용">체력이 매우 낮으므로 바로 회복 필요</td></tr>
-<tr><td data-l="항목">자가 소생</td><td data-l="내용"><span class="it g3b"><i class="ic s" style="--x:14;--y:5"></i>자가 제세동기</span> 를 들고 우클릭</td></tr>
+<tr><td data-l="항목">소생 후</td><td data-l="내용">동료가 살리면 체력이 매우 낮으므로 바로 회복 필요</td></tr>
+<tr><td data-l="항목">자가 소생</td><td data-l="내용"><span class="it g3b"><i class="ic s" style="--x:14;--y:5"></i>자가 제세동기</span> 를 들고 우클릭<i class="br"></i>최대 체력의 50%로 일어남</td></tr>
 <tr><td data-l="항목">포기</td><td data-l="내용"><kbd>G</kbd> 1.5초<i class="br"></i>즉시 사망</td></tr>
-<tr><td data-l="항목">파티 전원 쓰러짐</td><td data-l="내용">자가 소생 수단이 없으면 전원 사망</td></tr>
+<tr><td data-l="항목">파티 전원 쓰러짐</td><td data-l="내용">자가 소생 수단이 없으면 전원 사망<i class="br"></i>단, 가까운 탈출구가 열리는 중이거나 열려 있으면 바로 사망하지 않음</td></tr>
 </tbody></table></section>
 <section class="block" id="p03-e"><h2>소리와 은신</h2>
 <p>좀비는 소리가 난 곳으로 몰려옵니다.<i class="br"></i>보이스 채팅 소리도 듣습니다.</p>
 <table class="tb"><thead><tr><th>소리 크기</th><th>행동</th></tr></thead><tbody>
 <tr><td data-l="소리 크기">없음</td><td data-l="행동">웅크려 걷기</td></tr>
 <tr><td data-l="소리 크기">작음</td><td data-l="행동">걷기, 점프, 문 열기</td></tr>
-<tr><td data-l="소리 크기">보통</td><td data-l="행동">달리기, 근접 공격</td></tr>
+<tr><td data-l="소리 크기">보통</td><td data-l="행동">달리기, 근접 공격, 총</td></tr>
 <tr><td data-l="소리 크기">큼</td><td data-l="행동">상자 수색, 빠른 수색</td></tr>
 </tbody></table>
 <h3>기습</h3>
 <p>근접 무기를 들고 웅크린 채 좀비 뒤로 접근하면 「기습」이 표시됩니다.<i class="br"></i>이때 <kbd>좌클릭</kbd>하면 소리 없이 처치합니다.</p></section></article></div></section>
-<section class="page" id="p04" data-title="전투 및 장비"><div class="page-title"><img class="bigico" src="img/c_p04.png" alt=""><div><div class="eyebrow">04 / COMBAT & EQUIPMENT</div><h1>전투 및 장비</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p04-a">근접 전투</a><a href="#p04-b">투척 무기</a><a href="#p04-c">방어구</a><a href="#p04-d">내구도와 수리</a><a href="#p04-e">무기 스킨</a></aside><article class="article"><section class="block" id="p04-a"><h2>근접 전투</h2>
+<section class="page" id="p04" data-title="전투 및 장비"><div class="page-title"><img class="bigico" src="img/c_p04.png" alt=""><div><div class="eyebrow">04 / COMBAT & EQUIPMENT</div><h1>전투 및 장비</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p04-a">근접 전투</a><a href="#p04-b">투척 무기</a><a href="#p04-f">총</a><a href="#p04-c">방어구</a><a href="#p04-d">내구도와 수리</a><a href="#p04-e">무기 스킨</a></aside><article class="article"><section class="block" id="p04-a"><h2>근접 전투</h2>
 <table class="tb"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
 <tr><td data-l="항목">공격</td><td data-l="내용"><kbd>좌클릭</kbd></td></tr>
 <tr><td data-l="항목">연속 공격</td><td data-l="내용">0.6초 안에 다시 클릭<i class="br"></i>대부분 3연타</td></tr>
@@ -321,6 +326,13 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 <section class="block" id="p04-b"><h2>투척 무기</h2>
 <p>들고 <kbd>좌클릭</kbd>을 누르고 있다가 떼면 던집니다.<i class="br"></i>길게 누를수록 멀리 날아갑니다.<i class="br"></i>누르고 있는 중에 <kbd>우클릭</kbd>하면 취소됩니다.</p>
 <p>소리로 좀비를 유인하거나, 시야를 가리거나, 기절시킬 때 사용합니다.</p></section>
+<section class="block" id="p04-f"><h2>총</h2>
+<table class="tb"><thead><tr><th>조작</th><th>내용</th></tr></thead><tbody>
+<tr><td data-l="조작"><kbd>좌클릭</kbd></td><td data-l="내용">발사</td></tr>
+<tr><td data-l="조작"><kbd>우클릭</kbd> 유지</td><td data-l="내용">조준<i class="br"></i>화면이 확대되고 더 정확하게 발사</td></tr>
+<tr><td data-l="조작"><kbd>R</kbd></td><td data-l="내용">장전<i class="br"></i>총에 맞는 탄약이 필요</td></tr>
+</tbody></table>
+<p>달리는 중에는 조준할 수 없습니다.<i class="br"></i>총소리를 들은 주변 좀비가 몰려옵니다.</p></section>
 <section class="block" id="p04-c"><h2>방어구</h2>
 <p>머리, 가슴, 팔, 정강이 4부위에 착용합니다.</p>
 <table class="tb"><thead><tr><th>능력치</th><th>설명</th></tr></thead><tbody>
@@ -348,6 +360,7 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 <li>1회 <span class="won"><i></i>10,000</span>, 10회 <span class="won"><i></i>100,000</span></li>
 <li>스킨, 별의 파멸, 별의 조각, 일반 아이템 중 하나 획득</li>
 <li>보유 중인 스킨이 다시 나오면 별의 파멸 2개로 지급</li>
+<li>새 스킨을 뽑으면 모든 생존자에게 획득 공지 표시</li>
 <li>스킨, 별의 조각, 별의 파멸은 계정에 저장<i class="br"></i>사망해도 잃지 않음</li>
 </ul>
 <h3>교환</h3>
@@ -383,7 +396,7 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 <li>쓰러진 좀비가 다시 일어나기도 함<i class="br"></i>일어나기 전에 한 번 더 때리면 완전히 사망</li>
 <li>처치한 좀비의 시체는 수색 가능</li>
 </ul></section></article></div></section>
-<section class="page" id="p06" data-title="아이템 및 인벤토리"><div class="page-title"><img class="bigico" src="img/c_p06.png" alt=""><div><div class="eyebrow">06 / ITEMS & INVENTORY</div><h1>아이템 및 인벤토리</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p06-a">아이템 등급</a><a href="#p06-b">가방</a><a href="#p06-c">주머니</a><a href="#p06-d">보관함</a><a href="#p06-e">상자 수색</a><a href="#p06-f">카드키</a></aside><article class="article"><section class="block" id="p06-a"><h2>아이템 등급</h2>
+<section class="page" id="p06" data-title="아이템 및 인벤토리"><div class="page-title"><img class="bigico" src="img/c_p06.png" alt=""><div><div class="eyebrow">06 / ITEMS & INVENTORY</div><h1>아이템 및 인벤토리</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p06-a">아이템 등급</a><a href="#p06-b">가방</a><a href="#p06-c">주머니</a><a href="#p06-d">보관함</a><a href="#p06-e">상자 수색</a><a href="#p06-f">카드키</a><a href="#p06-g">특수 아이템 사용법</a></aside><article class="article"><section class="block" id="p06-a"><h2>아이템 등급</h2>
 <div class="grades"><span class="g g0">일반</span> → <span class="g g1">고급</span> → <span class="g g2">유일</span> → <span class="g g3">전설</span></div>
 <p>오른쪽으로 갈수록 좋은 등급입니다.<i class="br"></i>가장 좋은 등급은 전설입니다.</p>
 <div class="grades"><span class="g g4">유물</span></div>
@@ -408,7 +421,7 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 </tbody></table></section>
 <section class="block" id="p06-d"><h2>보관함</h2>
 <figure><img src="img/bag_lobby.jpg" alt="보관함 화면" loading="lazy"><figcaption>보관함 화면</figcaption></figure>
-<p>사망해도 안전한 창고입니다.<i class="br"></i>생존지와 거주 구역에서만 열 수 있습니다.<i class="br"></i>집에 보관함 상자를 설치하고 강화하면 칸이 늘어납니다.</p></section>
+<p>사망해도 안전한 창고입니다.<i class="br"></i>생존지와 거주 구역에서만 열 수 있습니다.<i class="br"></i>집에 보관함 상자를 설치하고 업그레이드하면 칸이 늘어납니다.<i class="br"></i>자세한 방법은 <a href="#p08-d">보관함 늘리기</a>에 있습니다.</p></section>
 <section class="block" id="p06-e"><h2>상자 수색</h2>
 <table class="tb"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
 <tr><td data-l="항목">수색</td><td data-l="내용">상자나 가구에 <kbd>우클릭</kbd></td></tr>
@@ -418,7 +431,22 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 </tbody></table></section>
 <section class="block" id="p06-f"><h2>카드키</h2>
 <figure><img src="img/carddoor.jpg" alt="카드키 문" loading="lazy"><figcaption>카드키 문<i class="br"></i>필요한 카드키가 표시됩니다.</figcaption></figure>
-<p>잠긴 문이나 금고를 여는 1회용 아이템입니다.<i class="br"></i>카드키마다 사용할 수 있는 장소가 정해져 있습니다.</p></section></article></div></section>
+<p>잠긴 문이나 금고를 여는 1회용 아이템입니다.<i class="br"></i>카드키마다 사용할 수 있는 장소가 정해져 있습니다.</p></section>
+<section class="block" id="p06-g"><h2>특수 아이템 사용법</h2>
+<table class="tb"><thead><tr><th>아이템</th><th>쓰는 곳</th></tr></thead><tbody>
+<tr><td data-l="아이템"><span class="it g1b"><i class="ic s" style="--x:2;--y:13"></i>업그레이딩 기어 30</span> <span class="it g2b"><i class="ic s" style="--x:3;--y:13"></i>업그레이딩 기어 50</span> <span class="it g3b"><i class="ic s" style="--x:1;--y:13"></i>업그레이딩 기어 100</span></td><td data-l="쓰는 곳">집에 있는 보관함 상자를 개조해 칸을 늘림<i class="br"></i>30 → 50 → 100 순서로 사용<i class="br"></i>자세한 방법은 <a href="#p08-d">보관함 늘리기</a></td></tr>
+<tr><td data-l="아이템"><span class="it g2b"><i class="ic s" style="--x:7;--y:6"></i>네잎클로버</span></td><td data-l="쓰는 곳">인벤토리에서 우클릭해 켜 두고 외출하면 1개 사용<i class="br"></i>그 외출 동안 행운 +20, 최대 체력 50% 감소<i class="br"></i>외출 전에는 다시 끌 수 있음</td></tr>
+<tr><td data-l="아이템"><span class="it g2b"><i class="ic s" style="--x:19;--y:10"></i>휴대용 수리 키트</span></td><td data-l="쓰는 곳">수리할 장비 위에 놓으면 완전히 수리</td></tr>
+<tr><td data-l="아이템"><span class="it g3b"><i class="ic s" style="--x:14;--y:5"></i>자가 제세동기</span></td><td data-l="쓰는 곳">쓰러졌을 때 들고 우클릭하면 스스로 일어남</td></tr>
+<tr><td data-l="아이템"><span class="it g1b"><i class="ic s" style="--x:14;--y:8"></i>확성기</span></td><td data-l="쓰는 곳">우클릭하고 글을 쓰면 모든 생존자에게 메시지 전달<i class="br"></i>최대 60자</td></tr>
+<tr><td data-l="아이템"><span class="it g3b"><i class="ic s" style="--x:8;--y:12"></i>커스텀 칭호 설정권</span></td><td data-l="쓰는 곳">우클릭해 원하는 문구로 칭호 제작<i class="br"></i>최대 12자<i class="br"></i>닉네임 왼쪽에 표시</td></tr>
+<tr><td data-l="아이템"><span class="it g3b"><i class="ic s" style="--x:9;--y:13"></i>AI 일러스트 다시뽑기권</span></td><td data-l="쓰는 곳">우클릭해 내 AI 일러스트를 다시 그림</td></tr>
+<tr><td data-l="아이템"><span class="it g3b"><i class="ic s" style="--x:11;--y:13"></i>무기 스킨 선택권</span></td><td data-l="쓰는 곳">보유하지 않은 무기 스킨 1개를 선택해 획득</td></tr>
+<tr><td data-l="아이템"><span class="it g3b"><i class="ic s" style="--x:10;--y:13"></i>무기 스킨 확정 뽑기권</span></td><td data-l="쓰는 곳">보유하지 않은 무기 스킨 중 1개를 랜덤으로 획득</td></tr>
+<tr><td data-l="아이템"><span class="it g3b"><i class="ic s" style="--x:11;--y:7"></i>초대권</span></td><td data-l="쓰는 곳">운영진에게 보여 주면 다른 스트리머 1명을 서버에 초대</td></tr>
+</tbody></table>
+<h3>행운</h3>
+<p>행운이 높을수록 상자에서 높은 등급의 아이템이 나오기 쉽습니다.<i class="br"></i>특성, 방어구, 음식으로도 올릴 수 있습니다.</p></section></article></div></section>
 <section class="page" id="p07" data-title="요리 및 제작"><div class="page-title"><img class="bigico" src="img/c_p07.png" alt=""><div><div class="eyebrow">07 / COOKING & CRAFTING</div><h1>요리 및 제작</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p07-a">음식과 요리</a><a href="#p07-b">제작</a></aside><article class="article"><section class="block" id="p07-a"><h2>음식과 요리</h2>
 <figure><img src="img/cook.jpg" alt="요리 화면" loading="lazy"><figcaption>요리 화면</figcaption></figure>
 <ul>
@@ -440,8 +468,8 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 <table class="tb"><thead><tr><th>제작 등급</th><th>필요한 집</th></tr></thead><tbody>
 <tr><td data-l="제작 등급"><span class="g g0">일반</span></td><td data-l="필요한 집">빈민층 이상</td></tr><tr><td data-l="제작 등급"><span class="g g1">고급</span></td><td data-l="필요한 집">중산층 이상</td></tr><tr><td data-l="제작 등급"><span class="g g2">유일</span></td><td data-l="필요한 집">프리미엄층 이상</td></tr><tr><td data-l="제작 등급"><span class="g g3">전설</span></td><td data-l="필요한 집">로얄층</td></tr>
 </tbody></table>
-<p>함께 사는 사람은 집주인의 집 등급으로 제작할 수 있습니다.<i class="br"></i>의료품은 약국에서도 제작할 수 있습니다.</p></section></article></div></section>
-<section class="page" id="p08" data-title="집 및 생활"><div class="page-title"><img class="bigico" src="img/c_p08.png" alt=""><div><div class="eyebrow">08 / HOME & LIFESTYLE</div><h1>집 및 생활</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p08-a">아파트 분양</a><a href="#p08-b">출입과 동거</a><a href="#p08-c">가구와 기계</a></aside><article class="article"><section class="block" id="p08-a"><h2>아파트 분양</h2>
+<p>함께 사는 사람은 집주인의 집 등급으로 제작할 수 있습니다.<i class="br"></i>의료품은 약국에서도 제작할 수 있습니다.<i class="br"></i><span class="it g1b"><i class="ic s" style="--x:12;--y:11"></i>연막탄</span> 은 집이 없어도 제작할 수 있습니다.</p></section></article></div></section>
+<section class="page" id="p08" data-title="집 및 생활"><div class="page-title"><img class="bigico" src="img/c_p08.png" alt=""><div><div class="eyebrow">08 / HOME & LIFESTYLE</div><h1>집 및 생활</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p08-a">아파트 분양</a><a href="#p08-b">출입과 동거</a><a href="#p08-c">가구와 기계</a><a href="#p08-d">보관함 늘리기</a></aside><article class="article"><section class="block" id="p08-a"><h2>아파트 분양</h2>
 <p>관리실의 관리인을 통해 거주 구역으로 이동합니다.<i class="br"></i>빈집을 골라 분양받습니다.<i class="br"></i>1인 1채만 보유할 수 있습니다.</p>
 <figure><img src="img/map_town.jpg" alt="거주 구역 지도" loading="lazy"><figcaption>거주 구역 지도</figcaption></figure>
 <table class="tb"><thead><tr><th>등급</th><th>층</th><th>분양가</th><th>입주할 때 크기</th><th>최대 크기</th></tr></thead><tbody>
@@ -457,7 +485,7 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 <tr><td data-l="크기">5×5 → 9×7</td><td data-l="비용"><span class="won"><i></i>500,000</span></td></tr>
 <tr><td data-l="크기">9×7 → 14×12</td><td data-l="비용"><span class="won"><i></i>3,000,000</span></td></tr>
 </tbody></table>
-<p>분양받은 집과 같은 이름의 칭호를 사용할 수 있습니다.</p>
+<p>분양받은 집과 같은 이름의 칭호를 사용할 수 있습니다.<i class="br"></i>칭호는 머리 위에 표시됩니다.</p>
 <h3>이사</h3>
 <p>기존 집을 먼저 판매해야 합니다.<i class="br"></i>분양가와 확장 비용의 90%를 돌려받습니다.<i class="br"></i>가구는 사라지지 않습니다.</p></section>
 <section class="block" id="p08-b"><h2>출입과 동거</h2>
@@ -471,9 +499,28 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 <table class="tb"><thead><tr><th>가구</th><th>기능</th></tr></thead><tbody>
 <tr><td data-l="가구">싱크대</td><td data-l="기능">요리</td></tr>
 <tr><td data-l="가구">작업대</td><td data-l="기능">제작과 수리</td></tr>
-<tr><td data-l="가구">보관함 상자</td><td data-l="기능">보관함 칸 증가</td></tr>
+<tr><td data-l="가구">보관함 상자</td><td data-l="기능">보관함 칸 증가<i class="br"></i>가구점에서 팔지 않고 메인 퀘스트로 획득</td></tr>
 <tr><td data-l="가구">기계</td><td data-l="기능">시간이 지나면 돈이나 아이템 생산<i class="br"></i>직접 수거해야 하고, 가득 차면 멈춤</td></tr>
-</tbody></table></section></article></div></section>
+</tbody></table></section>
+<section class="block" id="p08-d"><h2>보관함 늘리기</h2>
+<figure class="half"><img src="img/chest.jpg" alt="보관함 상자 화면" loading="lazy"><figcaption>보관함 상자 화면</figcaption></figure>
+<ol class="steps">
+<li><b>보관함 상자 설치</b><span>메인 퀘스트로 받은 보관함 상자를 집에 설치합니다.</span></li>
+<li><b>업그레이드</b><span>보관함 상자를 우클릭하고 골드로 5단계까지 올립니다.</span></li>
+<li><b>불법 개조</b><span>5단계가 되면 업그레이딩 기어를 사용할 수 있습니다.<i class="br"></i>기어를 가지고 보관함 상자를 우클릭한 뒤 「불법 개조」를 누릅니다.</span></li>
+</ol>
+<table class="tb"><thead><tr><th>상태</th><th>보관함 칸</th></tr></thead><tbody>
+<tr><td data-l="상태">보관함 상자 없음</td><td data-l="보관함 칸">45칸</td></tr>
+<tr><td data-l="상태">1단계 (설치)</td><td data-l="보관함 칸">70칸</td></tr>
+<tr><td data-l="상태">2단계</td><td data-l="보관함 칸">105칸</td></tr>
+<tr><td data-l="상태">3단계</td><td data-l="보관함 칸">135칸</td></tr>
+<tr><td data-l="상태">4단계</td><td data-l="보관함 칸">165칸</td></tr>
+<tr><td data-l="상태">5단계</td><td data-l="보관함 칸">195칸</td></tr>
+<tr><td data-l="상태"><span class="it g1b"><i class="ic s" style="--x:2;--y:13"></i>업그레이딩 기어 30</span> 사용</td><td data-l="보관함 칸">225칸</td></tr>
+<tr><td data-l="상태"><span class="it g2b"><i class="ic s" style="--x:3;--y:13"></i>업그레이딩 기어 50</span> 사용</td><td data-l="보관함 칸">245칸</td></tr>
+<tr><td data-l="상태"><span class="it g3b"><i class="ic s" style="--x:1;--y:13"></i>업그레이딩 기어 100</span> 사용</td><td data-l="보관함 칸">295칸</td></tr>
+</tbody></table>
+<div class="callout">기어는 반드시 30 → 50 → 100 순서로 1개씩 사용합니다.<i class="br"></i>50이나 100을 먼저 사용할 수 없습니다.</div></section></article></div></section>
 <section class="page" id="p09" data-title="성장 시스템"><div class="page-title"><img class="bigico" src="img/c_p09.png" alt=""><div><div class="eyebrow">09 / PROGRESSION</div><h1>성장 시스템</h1></div></div><div class="content-grid"><aside class="toc"><h3>이 페이지 목차</h3><a href="#p09-a">경험치와 레벨</a><a href="#p09-b">특성</a><a href="#p09-c">퀘스트</a><a href="#p09-d">도전과제와 도감</a></aside><article class="article"><section class="block" id="p09-a"><h2>경험치와 레벨</h2>
 <ul>
 <li>수색, 좀비 처치, 탈출로 경험치 획득</li>
@@ -516,6 +563,8 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 <tr><td data-l="항목">아군 피해</td><td data-l="내용">없음</td></tr>
 <tr><td data-l="항목">친구 <kbd>N</kbd></td><td data-l="내용">친구 접속 확인, 파티 초대</td></tr>
 <tr><td data-l="항목">상대 정보 <kbd>X</kbd></td><td data-l="내용">다른 생존자를 바라보고 누르기</td></tr>
+<tr><td data-l="항목">내 정보 <kbd>I</kbd></td><td data-l="내용">「기록」을 누르면 처치한 좀비, 탈출 성공률, 플레이 시간 등 표시<i class="br"></i>다른 생존자의 기록도 확인 가능</td></tr>
+<tr><td data-l="항목">칭호</td><td data-l="내용">머리 위 = 아파트 칭호, 닉네임 왼쪽 = 직접 만든 칭호</td></tr>
 <tr><td data-l="항목">랭킹 <kbd>Y</kbd></td><td data-l="내용">레벨 순위 1~50위</td></tr>
 <tr><td data-l="항목">닉네임</td><td data-l="내용">한글 2~8자<i class="br"></i>한 번 정하면 변경 불가</td></tr>
 </tbody></table></section>
@@ -524,6 +573,7 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 <tr><td data-l="기능">채팅 탭</td><td data-l="사용법">전체, 파티, 귓속말<i class="br"></i><kbd>Tab</kbd>으로 전환</td></tr>
 <tr><td data-l="기능">귓속말</td><td data-l="사용법"><code>/귓 닉네임 할말</code></td></tr>
 <tr><td data-l="기능">확성기</td><td data-l="사용법">확성기를 들고 우클릭하거나 <code>/확성기 할말</code>. 전체 채널에 알림</td></tr>
+<tr><td data-l="기능">운영자 호출</td><td data-l="사용법"><code>/호출 할말</code>. 접속 중인 운영자에게만 전달<i class="br"></i>20초마다 1번 가능</td></tr>
 <tr><td data-l="기능">핑</td><td data-l="사용법">휠 클릭<i class="br"></i>파티원에게만 표시</td></tr>
 <tr><td data-l="기능">보이스</td><td data-l="사용법">근거리 음성<i class="br"></i>좀비도 들음</td></tr>
 </tbody></table></section>
@@ -552,7 +602,7 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 <p>처음 접속하면 내 마인크래프트 스킨으로 일러스트가 자동으로 그려집니다.<i class="br"></i>NPC와 대화할 때 내 차례에 표시됩니다.</p>
 <figure><img src="img/portrait.jpg" alt="일러스트 다시 그리기 화면" loading="lazy"><figcaption>일러스트 다시 그리기 화면</figcaption></figure>
 <ul>
-<li><b>AI 일러스트 다시뽑기권</b>을 사용하면 다시 그릴 수 있음</li>
+<li><b>AI 일러스트 다시뽑기권</b>을 사용하면 다시 그릴 수 있음<i class="br"></i>후원 상점에서 구매</li>
 <li>원하는 표정, 자세, 소품을 글로 입력 가능<i class="br"></i>비워 두면 새 그림만 다시 그림</li>
 <li>머리와 옷은 지금 사용하는 스킨을 따름</li>
 </ul></section></article></div></section>
@@ -572,6 +622,7 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 <h3>상황별 조작키</h3>
 <table class="tb keys"><thead><tr><th>상황</th><th>키</th><th>기능</th></tr></thead><tbody>
 <tr><td data-l="상황">투척 무기</td><td data-l="키"><kbd>좌클릭</kbd> 누르고 떼기</td><td data-l="기능">던지기 (우클릭으로 취소)</td></tr>
+<tr><td data-l="상황">총</td><td data-l="키"><kbd>우클릭</kbd> 유지 / <kbd>R</kbd></td><td data-l="기능">조준 / 장전</td></tr>
 <tr><td data-l="상황">웅크리고 좀비 뒤</td><td data-l="키"><kbd>좌클릭</kbd></td><td data-l="기능">기습</td></tr>
 <tr><td data-l="상황">휘두르기 직전</td><td data-l="키"><kbd>우클릭</kbd></td><td data-l="기능">공격 취소</td></tr>
 <tr><td data-l="상황">상자 수색</td><td data-l="키"><kbd>Space</kbd> 유지</td><td data-l="기능">빠른 수색</td></tr>
@@ -607,12 +658,13 @@ dialog{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 <section class="block" id="p12-c"><h2>보급 상자</h2>
 <p>들고 우클릭하면 열리고, 아래 목록 중 1종을 획득합니다.<i class="br"></i>랜덤 상자가 나오면 그 상자도 우클릭해서 열 수 있습니다.<i class="br"></i>가방이 가득 차면 보상은 우편함으로 들어옵니다.</p>
 <h3>일반 보급 상자</h3>
-<div class="chips"><span class="it g1b"><i class="ic s" style="--x:19;--y:3"></i>랜덤 장비 보급품 상자</span> <span class="it g1b"><i class="ic s" style="--x:16;--y:3"></i>랜덤 전투 상자</span> <span class="it g0b"><i class="ic s" style="--x:4;--y:4"></i>랜덤 회복 보급품 상자</span> <span class="it g0b"><i class="ic s" style="--x:18;--y:3"></i>랜덤 음식 보급품 상자</span> <span class="it g0b"><i class="ic s" style="--x:17;--y:3"></i>랜덤 음료 보급품 상자</span> <span class="it g0b"><i class="ic s" style="--x:3;--y:4"></i>랜덤 제작 재료 상자</span> <span class="it g1b"><i class="ic s" style="--x:2;--y:4"></i>랜덤 카드키 보급품 상자</span> <span class="it g1b"><i class="ic s" style="--x:3;--y:11"></i>고무판 <b>×3</b></span> <span class="it g2b"><i class="ic s" style="--x:19;--y:10"></i>휴대용 수리 키트</span> <span class="it g1b"><i class="ic s" style="--x:2;--y:13"></i>업그레이딩 기어 30</span> <span class="it g3b"><i class="ic s" style="--x:14;--y:5"></i>자가 제세동기</span> <span class="it g2b"><i class="ic s" style="--x:7;--y:6"></i>네잎클로버</span> <span class="it g1b"><i class="ic s" style="--x:14;--y:8"></i>확성기</span> <span class="it g2b"><i class="ic s" style="--x:1;--y:10"></i>주머니 확장권</span> <span class="it g3b"><i class="ic s" style="--x:9;--y:13"></i>AI 일러스트 다시뽑기권</span> <span class="it g3b"><i class="ic s" style="--x:10;--y:13"></i>무기 스킨 확정 뽑기권</span> <span class="it g3b"><i class="ic s" style="--x:11;--y:13"></i>무기 스킨 선택권</span></div>
+<div class="chips"><span class="it g1b"><i class="ic s" style="--x:19;--y:3"></i>랜덤 장비 보급품 상자</span> <span class="it g1b"><i class="ic s" style="--x:16;--y:3"></i>랜덤 전투 상자</span> <span class="it g0b"><i class="ic s" style="--x:4;--y:4"></i>랜덤 회복 보급품 상자</span> <span class="it g0b"><i class="ic s" style="--x:18;--y:3"></i>랜덤 음식 보급품 상자</span> <span class="it g0b"><i class="ic s" style="--x:17;--y:3"></i>랜덤 음료 보급품 상자</span> <span class="it g0b"><i class="ic s" style="--x:3;--y:4"></i>랜덤 제작 재료 상자</span> <span class="it g1b"><i class="ic s" style="--x:2;--y:4"></i>랜덤 카드키 보급품 상자</span> <span class="it g1b"><i class="ic s" style="--x:3;--y:11"></i>고무판 <b>×3</b></span> <span class="it g2b"><i class="ic s" style="--x:19;--y:10"></i>휴대용 수리 키트</span> <span class="it g1b"><i class="ic s" style="--x:2;--y:13"></i>업그레이딩 기어 30</span> <span class="it g3b"><i class="ic s" style="--x:14;--y:5"></i>자가 제세동기</span> <span class="it g2b"><i class="ic s" style="--x:7;--y:6"></i>네잎클로버</span> <span class="it g1b"><i class="ic s" style="--x:14;--y:8"></i>확성기</span> <span class="it g2b"><i class="ic s" style="--x:1;--y:10"></i>주머니 확장권</span> <span class="it g3b"><i class="ic s" style="--x:10;--y:13"></i>무기 스킨 확정 뽑기권</span> <span class="it g3b"><i class="ic s" style="--x:11;--y:13"></i>무기 스킨 선택권</span></div>
 <h3>고급 보급 상자</h3>
-<div class="chips"><span class="it g1b"><i class="ic s" style="--x:19;--y:3"></i>랜덤 장비 보급품 상자</span> <span class="it g1b"><i class="ic s" style="--x:16;--y:3"></i>랜덤 전투 상자</span> <span class="it g0b"><i class="ic s" style="--x:4;--y:4"></i>랜덤 회복 보급품 상자</span> <span class="it g0b"><i class="ic s" style="--x:3;--y:4"></i>랜덤 제작 재료 상자</span> <span class="it g1b"><i class="ic s" style="--x:2;--y:4"></i>랜덤 카드키 보급품 상자</span> <span class="it g2b"><i class="ic s" style="--x:19;--y:10"></i>휴대용 수리 키트</span> <span class="it g1b"><i class="ic s" style="--x:2;--y:13"></i>업그레이딩 기어 30</span> <span class="it g2b"><i class="ic s" style="--x:3;--y:13"></i>업그레이딩 기어 50</span> <span class="it g3b"><i class="ic s" style="--x:1;--y:13"></i>업그레이딩 기어 100</span> <span class="it g3b"><i class="ic s" style="--x:14;--y:5"></i>자가 제세동기</span> <span class="it g2b"><i class="ic s" style="--x:7;--y:6"></i>네잎클로버</span> <span class="it g1b"><i class="ic s" style="--x:14;--y:8"></i>확성기 <b>×5</b></span> <span class="it g2b"><i class="ic s" style="--x:1;--y:10"></i>주머니 확장권</span> <span class="it g3b"><i class="ic s" style="--x:9;--y:13"></i>AI 일러스트 다시뽑기권</span> <span class="it g3b"><i class="ic s" style="--x:10;--y:13"></i>무기 스킨 확정 뽑기권</span> <span class="it g3b"><i class="ic s" style="--x:11;--y:13"></i>무기 스킨 선택권</span> <span class="it g3b"><i class="ic s" style="--x:8;--y:12"></i>커스텀 칭호 설정권</span> <span class="it g3b"><i class="ic s" style="--x:11;--y:7"></i>초대권</span></div></section>
+<div class="chips"><span class="it g1b"><i class="ic s" style="--x:19;--y:3"></i>랜덤 장비 보급품 상자 <b>×3</b></span> <span class="it g1b"><i class="ic s" style="--x:16;--y:3"></i>랜덤 전투 상자 <b>×4</b></span> <span class="it g0b"><i class="ic s" style="--x:4;--y:4"></i>랜덤 회복 보급품 상자 <b>×4</b></span> <span class="it g0b"><i class="ic s" style="--x:3;--y:4"></i>랜덤 제작 재료 상자 <b>×4</b></span> <span class="it g1b"><i class="ic s" style="--x:2;--y:4"></i>랜덤 카드키 보급품 상자 <b>×3</b></span> <span class="it g2b"><i class="ic s" style="--x:19;--y:10"></i>휴대용 수리 키트</span> <span class="it g1b"><i class="ic s" style="--x:2;--y:13"></i>업그레이딩 기어 30</span> <span class="it g2b"><i class="ic s" style="--x:3;--y:13"></i>업그레이딩 기어 50</span> <span class="it g3b"><i class="ic s" style="--x:1;--y:13"></i>업그레이딩 기어 100</span> <span class="it g3b"><i class="ic s" style="--x:14;--y:5"></i>자가 제세동기</span> <span class="it g2b"><i class="ic s" style="--x:7;--y:6"></i>네잎클로버</span> <span class="it g1b"><i class="ic s" style="--x:14;--y:8"></i>확성기 <b>×5</b></span> <span class="it g2b"><i class="ic s" style="--x:1;--y:10"></i>주머니 확장권</span> <span class="it g3b"><i class="ic s" style="--x:10;--y:13"></i>무기 스킨 확정 뽑기권</span> <span class="it g3b"><i class="ic s" style="--x:11;--y:13"></i>무기 스킨 선택권</span> <span class="it g3b"><i class="ic s" style="--x:8;--y:12"></i>커스텀 칭호 설정권</span> <span class="it g3b"><i class="ic s" style="--x:11;--y:7"></i>초대권</span></div>
+<p>업그레이딩 기어, 네잎클로버 같은 아이템을 쓰는 방법은 <a href="#p06-g">특수 아이템 사용법</a>에 있습니다.</p></section>
 
 <section class="block" id="p12-d"><h2>마일리지와 후원 상점</h2>
-<p>유저 후원 표에 없는 수량으로 후원받으면 1개당 1 마일리지가 적립됩니다.<i class="br"></i>마일리지는 후원 상점에서 사용합니다.</p>
+<p>유저 후원 표에 없는 수량으로 후원받으면 1개당 1 마일리지가 적립됩니다.<i class="br"></i>마일리지는 후원 상점에서 사용합니다.<i class="br"></i>보급 상자를 11개씩 묶음으로도 구매할 수 있고, 묶음은 우클릭하면 상자 11개가 나옵니다.</p>
 <figure><img src="img/donate.jpg" alt="후원 상점 화면" loading="lazy"><figcaption>후원 상점<i class="br"></i>메뉴 → 상점 → 후원 상점</figcaption></figure></section>
 <section class="block" id="p12-e"><h2>스트리머 로그인</h2>
 <p>후원을 받으려면 게임에서 먼저 로그인해야 합니다.<i class="br"></i>명령어를 입력하면 브라우저에 로그인 창이 열립니다.</p>
